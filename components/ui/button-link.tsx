@@ -9,6 +9,8 @@ const variants = {
   secondary: "border-primary bg-paper text-primary hover:bg-primary-tint",
   /** For indigo backgrounds. */
   inverse: "border-transparent bg-paper text-primary hover:bg-accent-tint",
+  /** Turmeric, for the dark hero only: ink on haldi-400 is high contrast. */
+  accent: "border-transparent bg-accent text-ink hover:bg-haldi-300",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;

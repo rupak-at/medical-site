@@ -47,34 +47,27 @@ const en = {
     metaTitle: "Find and book a verified doctor in Nepal",
     hero: {
       title: "See a doctor, then rest easy.",
-      lead: "Find a doctor registered with the Nepal Medical Council, see the fee before you book, and choose a clinic visit or a video call.",
+      lead: "Doctors registered with the Nepal Medical Council, fees you can see before you book, and a clinic visit or a video call, in Nepali or English.",
     },
     search: {
       heading: "Search for a doctor",
+      /** Word order differs by language, so the selects are placed by these tokens. */
+      sentence: "I'd like to see {specialty} {mode} near {city}.",
       specialtyLabel: "Who do you need to see?",
-      specialtyAny: "Any doctor",
+      specialtyAny: "any doctor",
+      modeLabel: "Clinic visit or video call?",
+      modeAny: "in person or by video",
+      modeClinic: "in person",
+      modeVideo: "by video",
       cityLabel: "Where?",
-      cityAny: "Anywhere in Nepal",
-      submit: "Search doctors",
+      cityAny: "anywhere in Nepal",
+      submit: "Find doctors",
       callbackPrompt: "Prefer to talk?",
       callbackLink: "Ask us to call you",
     },
-    modes: {
-      title: "Visit a clinic or talk by video",
-      clinic: {
-        title: "Clinic visit",
-        body: "See the doctor in person at a clinic or hospital near you.",
-        cta: "Find clinic doctors",
-      },
-      video: {
-        title: "Video call",
-        body: "Talk to a doctor from home on your phone. Good for follow-ups and questions that don't need a physical examination.",
-        cta: "Find video doctors",
-      },
-    },
     symptoms: {
       title: "What's bothering you?",
-      lead: "Choose what's closest and we'll show the right kind of doctor.",
+      lead: "Start with how you feel. We'll show the kind of doctor who can help.",
       notSure:
         "Not sure who to see? Start with a general physician. They can refer you to a specialist if needed.",
     },
@@ -96,25 +89,21 @@ const en = {
       ],
     },
     trust: {
-      title: "Why you can trust who you see",
-      verified: {
-        title: "Registration checked",
-        body: "Before a doctor can take bookings, we check their Nepal Medical Council (NMC) registration and show the number on their profile.",
-        link: "How we verify doctors",
+      title: "Check before you book",
+      lead: "Every profile shows the details that matter, so you can decide for yourself.",
+      sampleNote: "Sample profile. Not a real doctor.",
+      notes: {
+        nmc: "Checked with the Nepal Medical Council before the doctor can take bookings.",
+        fee: "The consultation fee, shown before you book. No hidden booking charge.",
+        modes: "Clinic visit, video call or both. The doctor decides which they offer.",
       },
-      fees: {
-        title: "Fees shown up front",
-        body: "You see the consultation fee before you book. If the clinic confirms the final amount at your visit, we tell you.",
-      },
-      privacy: {
-        title: "Your details stay private",
-        body: "We only ask for what the doctor needs, and we never sell your information.",
-        link: "Read our privacy policy",
-      },
+      verifyLink: "How we verify doctors",
+      privacy: "We only share your details with the doctor you book, and we never sell them.",
+      privacyLink: "Read our privacy policy",
     },
     help: {
-      title: "Booking for someone else?",
-      body: "Many people book for a parent or relative. You can add their details when you book, or ask us to call you and help.",
+      title: "Booking for your parents?",
+      body: "Many people book for a parent or relative who lives somewhere else. Add their details when you book, or ask us to call you and we'll help.",
       cta: "Ask us to call you",
       phoneLabel: "Or call us:",
     },

@@ -70,6 +70,8 @@
   --text-4xl--line-height: 1.08;
   --text-5xl: var(--size-5xl);
   --text-5xl--line-height: 1.02;
+  --text-hero: var(--size-hero);
+  --text-hero--line-height: 1;
 
   --radius-*: initial;
   --radius-control: var(--round-control);
@@ -161,4 +163,30 @@
 
 :lang(ne) :is(h1, h2, h3, h4) {
   line-height: var(--lh-heading-ne);
+}
+
+/* Home hero: the one orchestrated load moment (brand.md §9). The sun rises out of the
+   water and its reflection settles. Global reduced-motion rules cut these to ~0ms. */
+@keyframes neel-sun-rise {
+  from {
+    transform: translateY(55%);
+  }
+}
+
+@keyframes neel-ripple-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+}
+
+.scene-sun {
+  transform-box: fill-box;
+  animation: neel-sun-rise 1400ms var(--curve-enter, cubic-bezier(0, 0, 0, 1)) both;
+}
+
+.scene-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neel-ripple-in 900ms var(--curve-enter, cubic-bezier(0, 0, 0, 1)) both;
 }

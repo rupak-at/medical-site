@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { BookingHelp } from "@/components/home/booking-help";
-import { CareModes } from "@/components/home/care-modes";
 import { Concerns } from "@/components/home/concerns";
 import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
@@ -26,9 +25,8 @@ export default async function HomePage() {
     <>
       <Hero locale={locale} t={t.home} />
       <Concerns locale={locale} t={t.home.symptoms} />
-      <CareModes locale={locale} t={t.home.modes} />
+      <Trust locale={locale} t={t.home.trust} labels={t.doctors} />
       <HowItWorks locale={locale} t={t.home.steps} />
-      <Trust locale={locale} t={t.home.trust} />
       <BookingHelp locale={locale} t={t.home.help} />
     </>
   );
