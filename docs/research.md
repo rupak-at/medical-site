@@ -141,6 +141,59 @@ The homepage returned a bot-verification page to our headless browser and HTTP 4
 
 ---
 
+## Nepal (launch market): added 2026-12-11
+
+Launch is Nepal only, so five Nepali platforms were audited the same way. An overview of the local market is in the [Kathmandu Post, Nov 2026](https://kathmandupost.com/national/2026/11/28/inside-nepal-s-growing-digital-healthcare-industry). One more platform, Hamro Doctor, was dropped: its old domain now redirects to a gambling site, so it isn't linked here.
+
+### 12. Health at Home: [healthathome.com.np](https://healthathome.com.np/)
+- **Positioning:** home healthcare services, "Looking for Quality Healthcare?"
+- **Information architecture:** a very slim nav (Services, Login / Register). A **welcome modal opens on arrival** asking whether you're looking for care, providing care or referring a business.
+- **Visual language:** system font, 72px headline, deep red (#B91C1C) buttons with teal secondary actions.
+- **Accessibility:** **no `lang` attribute**, 1 unlabeled input, and the teal "Request a Callback" button is **3.74:1 (fails AA)**. Has `<main>`.
+- **Works well:** the "request a callback" option suits people who would rather talk than type.
+- **Weak:** the modal blocks the page before anything is visible.
+
+### 13. Mero Doctor: [merodoctor.com](https://merodoctor.com/)
+- **Positioning:** hospital OPD tickets, free instant consultation, specialist video consults, tests and health packages. The Nepali tagline under the logo means roughly "wherever you are, healthcare is there".
+- **Information architecture:** nav: Find Doctors, Free Instant Consultation, Specialist Video Consultation, Health Packages, Book Tests, Book Hospital Appointment. **The only site with a clear ENG / नेपाली switch in the header.** A 5-step "how it works" strip (find, book, **pay with IME Pay / eSewa / Khalti / ConnectIPS**, start video, get report).
+- **Visual language:** Poppins at 14px, a strong pink-red (#F5204E) with a teal hero, uppercase labels, and a photo carousel.
+- **Accessibility:** **no `<h1>`**, 3 unlabeled inputs, 2 images missing alt, and **white on the brand pink is 4.04:1 (fails AA)**. Handles reduced motion.
+- **Works well:** the language switch, local payment wallets named up front, and the step-by-step explanation.
+- **Weak:** busy and loud, with small type and an auto-advancing carousel.
+
+### 14. Grande International Hospital: [grandehospital.com](https://www.grandehospital.com/en)
+- **Positioning:** a 200-bed private hospital in Kathmandu.
+- **Information architecture:** Departments, Health Packages, International Patients, News & Events, Japan Screening, quick tiles (Book Appointment, Lab Report Download), and a chat bubble. There's an **"En" language selector**.
+- **Visual language:** Inter at 14px, dark teal and green, building photography.
+- **Accessibility and performance:** a **job vacancy modal opens on arrival**. The `<h1>` is styled at 16px. **The load event took about 22s**, the slowest site in this whole study.
+- **Works well:** lab report download is a top-level task, which is a real patient need.
+- **Weak:** slow, with an interruption that has nothing to do with patients.
+
+### 15. Norvic International Hospital: [norvichospital.com](https://norvichospital.com/)
+- **Positioning:** a private hospital in Kathmandu. The page title calls it the "Best Hospital in Kathmandu".
+- **Information architecture:** Hospital Overview, Our Services, Find a Doctor, International Patients, Lab Report, News and Event, all in uppercase. A **promotional poster modal opens on arrival** (transplant success stories with doctor photos).
+- **Accessibility:** **no `<h1>`**, no `<main>`, 3 unlabeled inputs, 3 images missing alt, and **teal buttons at 4.39:1 (fail AA)**.
+- **Weak:** the poster pop-up, superlative claims, and weak semantics.
+
+### 16. Nepal Mediciti: [nepalmediciti.com](https://www.nepalmediciti.com/)
+- **Positioning:** "Complex care, without leaving Nepal". Says it's NABH International accredited.
+- **Information architecture:** a top utility bar with opening hours, phone, **its own emergency line** and helpline, plus an English selector. Nav: About Us, Appointments, Departments, Health Packages, Services, International.
+- **Visual language:** Montserrat 800 headline at 60px, a plum-purple hero with orange and blue accents, tracked uppercase labels, and medical-illustration imagery.
+- **Accessibility:** has `<main>` and handles reduced motion. **The orange Search button (3.43:1) and blue "English" button (3.45:1) fail AA.** The cookie banner offers **equal-weight Accept and Reject**, the only Nepali site that does.
+- **Works well:** an accreditation shown as a checkable fact, a respectful cookie choice, and the emergency number always visible.
+- **Weak:** three loud brand colours and small body text (14px).
+
+### What Nepal adds to the picture
+- **Pop-ups are the norm:** 3 of 5 Nepali sites open a modal before showing anything (welcome, job advert, promo poster).
+- **Language:** only Mero Doctor offers a real ENG / नेपाली switch. The hospitals offer an English selector but lead in English.
+- **Colours in use:** red/pink (Mero Doctor, Health at Home), teal/green (Grande, Norvic, Health at Home), plum/purple (Mediciti). **Nobody uses deep indigo.**
+- **Payments:** local wallets (eSewa, Khalti, IME Pay, ConnectIPS) are expected and should be named early.
+- **Accessibility:** none of the five had a skip link. Four of five had a button colour that fails AA contrast.
+- **Doctor verification:** doctors in Nepal register with the [Nepal Medical Council](https://nmc.org.np/). No public online lookup of the register was found, so a platform has to explain how it checks NMC numbers itself.
+- **Emergency numbers:** **102 ambulance, 100 police, 101 fire** ([UK travel advice](https://www.gov.uk/foreign-travel-advice/nepal/getting-help), [Canada](https://travel.gc.ca/assistance/embassies-consulates/nepal)).
+
+---
+
 ## Comparison at a glance
 
 | Site | Body size | Skip link | `<main>` | Unlabeled inputs | Imgs w/o alt | Reduced-motion CSS | Notable contrast issue |
@@ -155,6 +208,11 @@ The homepage returned a bot-verification page to our headless browser and HTTP 4
 | Apollo 24/7 | 10px (measured) | ✗ | ✓ | 0 | 3 | ✗ | none found |
 | Marham | 16px | ✗ | ✗ | 3 | 0 | ✓ | none found |
 | Praava Health | 22.7px (hero) | ✗ | ✗ | 1 | 9 | ✗ | none found |
+| Health at Home | 18px | ✗ | ✓ | 1 | 0 | ✗ | teal button 3.74:1 |
+| Mero Doctor | 14px | ✗ | ✓ | 3 | 2 | ✓ | brand pink 4.04:1 |
+| Grande Hospital | 14px | ✗ | ✓ | 1 | 0 | ✗ | none found |
+| Norvic Hospital | 16px | ✗ | ✗ | 3 | 3 | ✗ | teal buttons 4.39:1 |
+| Nepal Mediciti | 14px | ✗ | ✓ | 0 | 0 | ✓ | orange 3.43:1, blue 3.45:1 |
 
 Zocdoc is left out of this table because it couldn't be audited.
 
@@ -176,7 +234,7 @@ Zocdoc is left out of this table because it couldn't be audited.
 
 ### Gaps and opportunities nobody is doing well
 
-1. **Accessibility in the South Asian market is weak.** None of the four regional sites had a skip link. Three had unlabeled search inputs. Practo's brand colour fails contrast. Apollo and Praava show no keyboard focus. **Opportunity: be the regional platform that genuinely meets WCAG 2.2 AA**, especially for older users and people with low vision.
+1. **Accessibility in the South Asian market is weak.** None of the nine regional sites (including the five Nepali ones) had a skip link. Three had unlabeled search inputs. Practo's brand colour fails contrast. Apollo and Praava show no keyboard focus. **Opportunity: be the regional platform that genuinely meets WCAG 2.2 AA**, especially for older users and people with low vision.
 2. **Interruptions before care.** Cookie modals (Mayo), promo pop-ups (Praava), discount and app banners (Practo) and promo carousels (Apollo) all stand between a worried person and the help they came for. **Opportunity: a calm first screen with one job.**
 3. **Emergency guidance is almost absent.** Only the NHS shows it clearly on the homepage. None of the booking platforms do. **Opportunity: a calm, always-visible emergency notice** that doesn't make the site look like an emergency service.
 4. **Commerce crowds out care.** Apollo pushes credit cards, insurance and product shopping alongside consultations. **Opportunity: care-first, with no upselling inside clinical journeys.**
@@ -184,5 +242,5 @@ Zocdoc is left out of this table because it couldn't be audited.
 6. **Vague trust claims.** "World's best", "most trusted" and "top doctors" are everywhere. Only Marham shows a checkable credential. **Opportunity: show exactly how doctors are verified** (registration body and number, and how to check it), and explain it in plain words.
 7. **Privacy is barely mentioned** before people hand over health details. Only Marham mentions secure payment. **Opportunity: a short, plain-language privacy promise right next to every form** that asks for health information.
 8. **Visual sameness.** Hospital blue on white, stock doctors with stethoscopes, and doctor cut-outs on pastel tiles. Only Praava (plum) and Zocdoc (yellow) break out. **Opportunity: a distinctive, calm identity** that still reads as clinical and trustworthy.
-9. **Language.** Only MedlinePlus (Spanish) and the NHS address readers who aren't comfortable in English. We saw no language switch on the South Asian homepages reviewed. **Opportunity: plan the design for local languages and scripts from day one** (longer strings, non-Latin fonts, right-to-left where needed).
+9. **Language.** Only MedlinePlus (Spanish) and the NHS address readers who aren't comfortable in English. In Nepal, only Mero Doctor offers a real ENG / नेपाली switch. **Opportunity: plan the design for local languages and scripts from day one** (longer strings, non-Latin fonts, right-to-left where needed).
 10. **Reduced motion is often ignored.** Half the sites have no `prefers-reduced-motion` handling. **Opportunity: motion that is short, meaningful and always optional.**
