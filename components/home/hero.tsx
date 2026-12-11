@@ -3,14 +3,12 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
+import { controlClasses, labelClasses } from "@/components/ui/field";
 import { Ripple } from "@/components/ui/ripple";
 import { cities, specialties } from "@/lib/data/directory";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { paths } from "@/lib/navigation";
-
-const selectClasses =
-  "mt-1.5 block w-full min-h-tap rounded-control border-[1.5px] border-stone-500 bg-paper px-3.5 py-2 text-ink";
 
 export function Hero({ locale, t }: { locale: Locale; t: Dictionary["home"] }) {
   return (
@@ -36,10 +34,10 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary["home"] }) {
           </h2>
           <div className="mt-5 grid gap-4">
             <div>
-              <label htmlFor="specialty" className="font-semibold">
+              <label htmlFor="specialty" className={labelClasses}>
                 {t.search.specialtyLabel}
               </label>
-              <select id="specialty" name="specialty" defaultValue="" className={selectClasses}>
+              <select id="specialty" name="specialty" defaultValue="" className={controlClasses}>
                 <option value="">{t.search.specialtyAny}</option>
                 {specialties.map((s) => (
                   <option key={s.slug} value={s.slug}>
@@ -49,10 +47,10 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary["home"] }) {
               </select>
             </div>
             <div>
-              <label htmlFor="city" className="font-semibold">
+              <label htmlFor="city" className={labelClasses}>
                 {t.search.cityLabel}
               </label>
-              <select id="city" name="city" defaultValue="" className={selectClasses}>
+              <select id="city" name="city" defaultValue="" className={controlClasses}>
                 <option value="">{t.search.cityAny}</option>
                 {cities.map((c) => (
                   <option key={c.slug} value={c.slug}>
