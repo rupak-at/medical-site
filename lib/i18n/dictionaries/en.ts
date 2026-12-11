@@ -16,6 +16,8 @@ const en = {
     findDoctor: "Find a doctor",
     mainNav: "Main",
     footerNav: "Footer",
+    breadcrumb: "Breadcrumb",
+    home: "Home",
   },
   emergency: {
     before: "In an emergency, call",
@@ -178,6 +180,7 @@ const en = {
     },
   },
   doctor: {
+    checkedBadge: "NMC registration checked by Neel",
     metaDescription: "{name}, {specialty} in {city}. See registration, visit types, languages and fee before you book.",
     back: "All doctors",
     bio: "[DOCTOR BIO PLACEHOLDER: written by the doctor and checked by Neel before publishing]",
@@ -245,6 +248,11 @@ const en = {
     ],
     specialtiesTitle: "Specialities",
     specialtiesLead: "Browse doctors by the kind of care you're looking for.",
+    join: {
+      title: "Are you a doctor in Nepal?",
+      body: "Join Neel to take bookings from patients across the country. We check your NMC registration first, then set up your profile with you.",
+      cta: "Contact us to join",
+    },
     notCovered: {
       title: "What Neel doesn't do",
       items: [
@@ -287,6 +295,7 @@ const en = {
       ],
       note: "The NMC number is shown on every doctor's profile so you can check it yourself.",
     },
+    photoAlt: "A young doctor in a white coat with a stethoscope",
     company: {
       title: "Who we are",
       body: "[PLACEHOLDER: company name, registration number, office address and team details]",
@@ -334,6 +343,17 @@ const en = {
     consentLink: "Read our privacy policy",
     payment: "You'll see payment options when the doctor confirms: pay online with eSewa, Khalti, IME Pay or ConnectIPS, or pay at the clinic.",
     submit: "Request appointment",
+    next: {
+      title: "What happens next",
+      steps: [
+        "We check the doctor's available times.",
+        "You get an SMS with the confirmed time.",
+        "Pay online or at the clinic, then see your doctor.",
+      ],
+    },
+    helpTitle: "Need help booking?",
+    helpBody: "Our team can book for you over the phone.",
+    helpLink: "Ask us to call you",
     errors: {
       doctor: "Choose a doctor",
       mode: "Choose a clinic visit or a video call",

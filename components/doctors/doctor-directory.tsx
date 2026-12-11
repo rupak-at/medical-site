@@ -87,7 +87,7 @@ export async function DoctorDirectory({
 export function DoctorDirectorySkeleton({ label }: { label: string }) {
   return (
     <div className={layout}>
-      <div className="h-72 rounded-sheet bg-primary-tint lg:h-96" />
+      <div className="h-72 rounded-sheet border border-stone-200 bg-paper lg:h-96" />
       <div>
         <p role="status" className="font-semibold text-stone-600">
           {label}

@@ -25,7 +25,7 @@ export function DoctorCard({ doctor, locale, t }: { doctor: Doctor; locale: Loca
   return (
     <article
       aria-labelledby={headingId}
-      className={`flex flex-col gap-5 rounded-card border p-5 sm:p-6 md:flex-row md:items-start ${isPartner ? "border-stone-200 bg-paper" : "border-dashed border-stone-500 bg-rice"}`}
+      className={`flex flex-col gap-5 rounded-card border p-5 sm:p-6 md:flex-row md:items-start ${isPartner ? "border-stone-200 bg-paper shadow-raised transition-shadow duration-(--duration-quick) hover:shadow-overlay" : "border-dashed border-stone-500 bg-rice"}`}
     >
       {/* No photos for placeholder profiles; a neutral icon keeps the layout honest. */}
       <div

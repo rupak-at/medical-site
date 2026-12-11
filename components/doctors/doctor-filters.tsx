@@ -1,5 +1,6 @@
 import Form from "next/form";
 import Link from "next/link";
+import { SlidersHorizontal } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button-link";
 import { controlClasses, labelClasses } from "@/components/ui/field";
 import { careModes, type DoctorFilters as Filters } from "@/lib/data/doctors";
@@ -28,9 +29,10 @@ export function DoctorFilters({
       aria-labelledby="filters-title"
       // Remount when the URL changes so the selects show the current filters.
       key={`${filters.specialty}-${filters.city}-${filters.mode}`}
-      className="rounded-sheet bg-primary-tint p-5 sm:p-6"
+      className="rounded-sheet border border-stone-200 bg-paper p-5 shadow-raised sm:p-6"
     >
-      <h2 id="filters-title" className="text-xl">
+      <h2 id="filters-title" className="flex items-center gap-2 text-xl">
+        <SlidersHorizontal aria-hidden="true" className="size-5 text-primary" />
         {t.filters.heading}
       </h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
