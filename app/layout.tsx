@@ -1,18 +1,38 @@
 import type { Metadata } from "next";
-import { Anek_Latin, Noto_Sans } from "next/font/google";
+import {
+  Anek_Devanagari,
+  Anek_Latin,
+  Noto_Sans,
+  Noto_Sans_Devanagari,
+} from "next/font/google";
 import "./globals.css";
 
-// Headings: Anek Latin (Ek Type), using the width axis for a semi-condensed cut.
+// Headings: Anek (Ek Type), using the width axis for a semi-condensed cut.
 const anekLatin = Anek_Latin({
   variable: "--font-anek-latin",
   subsets: ["latin"],
   axes: ["wdth"],
 });
 
-// Body: Noto Sans, chosen for legibility and matching Devanagari, Bengali and Arabic families later.
+// Body: Noto Sans, chosen for legibility on low-end phones.
 const notoSans = Noto_Sans({
   variable: "--font-noto-sans",
   subsets: ["latin"],
+});
+
+// Nepali (Devanagari) companions. Not preloaded: browsers fetch them only when
+// Devanagari text is on the page, so English-only pages don't pay for them.
+const anekDevanagari = Anek_Devanagari({
+  variable: "--font-anek-devanagari",
+  subsets: ["devanagari"],
+  axes: ["wdth"],
+  preload: false,
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  variable: "--font-noto-sans-devanagari",
+  subsets: ["devanagari"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -24,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anekLatin.variable} ${notoSans.variable} h-full antialiased`}
+      className={`${anekLatin.variable} ${notoSans.variable} ${anekDevanagari.variable} ${notoSansDevanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

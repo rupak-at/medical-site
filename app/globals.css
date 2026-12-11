@@ -25,6 +25,15 @@
   --color-neel-600: var(--neel-600);
   --color-neel-700: var(--neel-700);
   --color-neel-800: var(--neel-800);
+  --color-neel-900: var(--neel-900);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-tint: var(--primary-tint);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-tint: var(--secondary-tint);
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
   --color-haldi-100: var(--haldi-100);
   --color-haldi-300: var(--haldi-300);
   --color-haldi-400: var(--haldi-400);
@@ -109,6 +118,15 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  /* Nepali (Devanagari) needs more line height than Latin. */
+  :lang(ne) {
+    line-height: var(--lh-body-ne);
+  }
+
+  :lang(ne) :is(h1, h2, h3, h4) {
+    line-height: var(--lh-heading-ne);
   }
 
   a {
