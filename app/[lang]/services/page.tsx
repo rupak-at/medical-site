@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Building2, CircleOff, PhoneCall, UsersRound, Video, type LucideIcon } from "lucide-react";
+import { Building2, CircleOff, HeartPulse, PhoneCall, Stethoscope, UsersRound, Video, type LucideIcon } from "lucide-react";
+import { Specialties } from "@/components/home/specialties";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { PageHeader } from "@/components/ui/page-header";
-import { specialties } from "@/lib/data/directory";
+import { PageBanner } from "@/components/ui/page-banner";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { pageMetadata } from "@/lib/metadata";
@@ -20,12 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-/** Icon and destination for each service, keyed by the dictionary item's `key`. */
-const serviceLinks: Record<string, { icon: LucideIcon; path: string }> = {
-  clinic: { icon: Building2, path: `${paths.doctors}?mode=clinic` },
-  video: { icon: Video, path: `${paths.doctors}?mode=video` },
-  family: { icon: UsersRound, path: paths.book },
-  callback: { icon: PhoneCall, path: paths.callback },
+/** Icon, colour and destination for each service, keyed by the dictionary item's `key`. */
+const serviceLinks: Record<string, { icon: LucideIcon; path: string; tone: string }> = {
+  clinic: { icon: Building2, path: `${paths.doctors}?mode=clinic`, tone: "bg-neel-50 text-primary" },
+  video: { icon: Video, path: `${paths.doctors}?mode=video`, tone: "bg-neem-50 text-secondary" },
+  family: { icon: UsersRound, path: paths.book, tone: "bg-accent-tint text-ink" },
+  callback: { icon: PhoneCall, path: paths.callback, tone: "bg-neel-50 text-primary" },
 };
 
 export default async function ServicesPage() {
@@ -34,51 +34,65 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <Container className="py-10 md:py-14">
-        <PageHeader title={s.title} lead={s.lead} />
+      <PageBanner
+        trail={[{ label: t.common.home, href: localePath(locale) }, { label: t.nav.services }]}
+        breadcrumbLabel={t.common.breadcrumb}
+        title={s.title}
+        lead={s.lead}
+        icon={HeartPulse}
+      />
 
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+      <Container className="py-10 md:py-14">
+        <ul className="grid gap-4 md:grid-cols-2">
           {s.items.map((item) => {
-            const { icon: Icon, path } = serviceLinks[item.key];
+            const { icon: Icon, path, tone } = serviceLinks[item.key];
             return (
-              <li key={item.key} className="flex flex-col rounded-card border border-stone-200 bg-paper p-6 sm:p-8">
-                <Icon aria-hidden="true" className="size-8 text-primary" strokeWidth={1.75} />
-                <h2 className="mt-4 text-2xl">{item.title}</h2>
-                <p className="mt-2 max-w-measure text-stone-600">{item.body}</p>
-                <p className="mt-auto pt-6">
-                  <Link href={localePath(locale, path)} className="font-semibold text-primary underline">
-                    {item.cta}
-                  </Link>
-                </p>
+              <li
+                key={item.key}
+                className="flex flex-col rounded-card border border-stone-200 bg-paper p-6 shadow-raised sm:flex-row sm:gap-5 sm:p-7"
+              >
+                <span className={`flex size-14 shrink-0 items-center justify-center rounded-pill ${tone}`}>
+                  <Icon aria-hidden="true" className="size-7" strokeWidth={1.75} />
+                </span>
+                <div className="mt-4 flex flex-1 flex-col sm:mt-0">
+                  <h2 className="text-2xl">{item.title}</h2>
+                  <p className="mt-2 text-stone-600">{item.body}</p>
+                  <p className="mt-auto pt-5">
+                    <ButtonLink href={localePath(locale, path)} variant="secondary">
+                      {item.cta}
+                    </ButtonLink>
+                  </p>
+                </div>
               </li>
             );
           })}
         </ul>
       </Container>
 
-      <section aria-labelledby="specialties-title" className="bg-rice py-section">
-        <Container>
-          <h2 id="specialties-title" className="text-3xl">
-            {s.specialtiesTitle}
-          </h2>
-          <p className="mt-3 max-w-measure text-stone-600">{s.specialtiesLead}</p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {specialties.map((sp) => (
-              <li key={sp.slug}>
-                <Link
-                  href={`${localePath(locale, paths.doctors)}?specialty=${sp.slug}`}
-                  className="flex min-h-tap items-center rounded-control border border-stone-200 bg-paper px-4 py-3 font-semibold text-ink no-underline transition-colors duration-[var(--duration-quick)] hover:border-primary hover:text-primary"
-                >
-                  {sp.label[locale]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <div className="bg-neel-25">
+        <Specialties
+          locale={locale}
+          t={{ title: s.specialtiesTitle, lead: s.specialtiesLead, all: t.home.specialties.all }}
+        />
+      </div>
 
-      <Container className="py-section">
-        <section aria-labelledby="not-covered-title" className="rounded-sheet border border-stone-200 p-6 sm:p-8">
+      <Container className="grid gap-6 py-section lg:grid-cols-2">
+        <section
+          aria-labelledby="join-title"
+          className="flex flex-col rounded-sheet bg-primary p-6 text-on-primary sm:p-8"
+        >
+          <h2 id="join-title" className="flex items-center gap-3 text-2xl text-on-primary">
+            <Stethoscope aria-hidden="true" className="size-7" strokeWidth={1.75} />
+            {s.join.title}
+          </h2>
+          <p className="mt-3 max-w-measure">{s.join.body}</p>
+          <p className="mt-auto pt-6">
+            <ButtonLink href={localePath(locale, paths.contact)} variant="accent">
+              {s.join.cta}
+            </ButtonLink>
+          </p>
+        </section>
+        <section aria-labelledby="not-covered-title" className="rounded-sheet border border-stone-200 bg-rice p-6 sm:p-8">
           <h2 id="not-covered-title" className="flex items-center gap-3 text-2xl">
             <CircleOff aria-hidden="true" className="size-7 text-stone-500" strokeWidth={1.75} />
             {s.notCovered.title}
