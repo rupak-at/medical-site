@@ -167,7 +167,9 @@ export function CheckboxField({
           className="mt-1 size-5 shrink-0 accent-[var(--primary)]"
         />
         <div>
-          <label htmlFor={fieldId(name)}>{label}</label>
+          <label htmlFor={fieldId(name)} className="block">
+            {label}
+          </label>
           {children}
         </div>
       </div>
