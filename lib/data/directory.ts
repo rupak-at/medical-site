@@ -47,3 +47,19 @@ export const concerns: readonly { specialty: SpecialtySlug; label: Record<Locale
 
 /** Online payment options, named as text (no third-party logos). */
 export const paymentMethods = ["eSewa", "Khalti", "IME Pay", "ConnectIPS"] as const;
+
+export function isSpecialty(value: unknown): value is SpecialtySlug {
+  return specialties.some((s) => s.slug === value);
+}
+
+export function isCity(value: unknown): value is CitySlug {
+  return cities.some((c) => c.slug === value);
+}
+
+export function specialtyLabel(slug: SpecialtySlug, locale: Locale): string {
+  return specialties.find((s) => s.slug === slug)!.label[locale];
+}
+
+export function cityLabel(slug: CitySlug, locale: Locale): string {
+  return cities.find((c) => c.slug === slug)!.label[locale];
+}
