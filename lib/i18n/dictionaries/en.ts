@@ -163,6 +163,10 @@ const en = {
       viewProfileOf: "View profile of {name}",
       book: "Book",
       bookWith: "Book with {name}",
+      notAffiliated: "Not affiliated with Neel",
+      nmcUnchecked: "(not checked by Neel)",
+      notBookable: "Not bookable on Neel",
+      contactClinic: "Contact the clinic directly to make an appointment.",
     },
   },
   doctor: {
@@ -183,6 +187,19 @@ const en = {
       note: "If the clinic charges a different amount at your visit, we'll tell you before you go.",
     },
     book: "Book an appointment",
+    listed: {
+      metaDescription: "{name}, {specialty} in {city}. A public listing: this doctor isn't affiliated with Neel.",
+      noticeTitle: "This doctor isn't affiliated with Neel",
+      noticeBody:
+        "We show publicly available information to help you find doctors across Nepal. Neel hasn't checked these details, and you can't book this doctor through Neel.",
+      registrationBody: "Nepal Medical Council registration number, from public records. Not checked by Neel:",
+      bookingTitle: "Booking",
+      bookingBody: "This doctor isn't on Neel. Contact the clinic directly to make an appointment.",
+      clinicPhone: "Clinic phone",
+      claimTitle: "Are you this doctor?",
+      claimBody: "You can join Neel to take bookings, ask us to correct these details, or have this profile removed.",
+      claimLink: "Contact us",
+    },
     disclaimer:
       "Profiles help you choose a doctor. They don't replace a consultation, and Neel doesn't give medical advice.",
   },

@@ -1,6 +1,6 @@
 "use server";
 
-import { careModes, getDoctor } from "@/lib/data/doctors";
+import { careModes, getPartnerDoctor } from "@/lib/data/doctors";
 import { BOOKING_WINDOW_DAYS, type BookField, type BookState } from "@/lib/forms/book";
 import { addDays, isIsoDate, nepalMobile, oneOf, text, timesOfDay, todayInNepal } from "@/lib/forms/validation";
 
@@ -25,7 +25,8 @@ export async function requestAppointment(prev: BookState, data: FormData): Promi
   } satisfies Record<BookField, string>;
 
   const errors: Extract<BookState, { status: "invalid" }>["errors"] = {};
-  const doctor = getDoctor(values.doctor);
+  // Only partner doctors can be booked; listed (non-affiliated) doctors are rejected here too.
+  const doctor = getPartnerDoctor(values.doctor);
   if (!doctor) errors.doctor = "doctor";
 
   if (!oneOf(careModes, values.mode)) errors.mode = "mode";

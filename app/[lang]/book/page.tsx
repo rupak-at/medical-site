@@ -4,7 +4,7 @@ import { BookingForm } from "@/components/forms/booking-form";
 import { Container } from "@/components/ui/container";
 import { Notice } from "@/components/ui/notice";
 import { PageHeader } from "@/components/ui/page-header";
-import { doctors, getDoctor } from "@/lib/data/doctors";
+import { getPartnerDoctor, partnerDoctors } from "@/lib/data/doctors";
 import { specialtyLabel } from "@/lib/data/directory";
 import { BOOKING_WINDOW_DAYS } from "@/lib/forms/book";
 import { addDays, todayInNepal } from "@/lib/forms/validation";
@@ -54,12 +54,12 @@ async function Booking({
   searchParams: PageProps<"/[lang]/book">["searchParams"];
 }) {
   const { doctor } = await searchParams;
-  const preselected = typeof doctor === "string" ? getDoctor(doctor)?.slug : undefined;
+  const preselected = typeof doctor === "string" ? getPartnerDoctor(doctor)?.slug : undefined;
   const today = todayInNepal();
 
   return (
     <BookingForm
-      doctors={doctors.map((d) => ({
+      doctors={partnerDoctors.map((d) => ({
         slug: d.slug,
         label: `${d.name[locale]} · ${specialtyLabel(d.specialty, locale)}`,
       }))}
