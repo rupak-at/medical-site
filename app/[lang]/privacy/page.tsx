@@ -17,5 +17,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PrivacyPage() {
   const { locale, t } = await getDictionary();
-  return <LegalPage locale={locale} legal={t.legal} title={t.legal.privacy.title} sections={t.legal.privacy.sections} />;
+  return <LegalPage locale={locale} legal={t.legal} common={t.common} kind="privacy" title={t.legal.privacy.title} sections={t.legal.privacy.sections} />;
 }
