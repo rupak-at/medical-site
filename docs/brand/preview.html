@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand preview (draft, for approval)</title>
+<!-- Review aid only. Uses the real tokens from app/tokens.css; fonts from Google Fonts for local viewing. -->
+<link rel="stylesheet" href="../../app/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Bangla:wdth,wght@75..125,100..800&family=Noto+Sans:wdth,wght@62.5..100,100..900&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--family-body); font-size: var(--size-base); line-height: var(--lh-body); color: var(--ink); background: var(--paper); }
+  h1, h2, h3, .heading { font-family: var(--family-heading); font-variation-settings: "wdth" var(--heading-width); font-weight: 600; line-height: var(--lh-heading); }
+  :focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+  .wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 var(--space-gutter); }
+  section { padding: 3rem 0; border-top: 1px solid var(--stone-200); }
+  section > .wrap > h2 { font-size: var(--size-2xl); margin-bottom: 1.5rem; }
+  .muted { color: var(--stone-600); }
+  .grid { display: grid; gap: 1rem; }
+
+  .notice { background: var(--rice); border-bottom: 1px solid var(--stone-200); font-size: var(--size-sm); }
+  .notice .wrap { display: flex; gap: .625rem; align-items: center; padding-block: .625rem; }
+  .notice svg { flex: none; color: var(--error); }
+
+  .hero { padding-block: 4rem 3rem; }
+  .hero h1 { font-size: var(--size-5xl); max-width: 14ch; letter-spacing: -0.01em; }
+  .hero p { font-size: var(--size-lg); max-width: 40ch; margin-top: 1rem; color: var(--stone-600); }
+
+  .logos { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .logo-tile { border-radius: var(--round-card); padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.5rem; border: 1px solid var(--stone-200); }
+  .logo-tile.dark { background: var(--neem-700); border-color: var(--neem-700); }
+
+  .swatches { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); }
+  .sw { border-radius: var(--round-card); border: 1px solid var(--stone-200); overflow: hidden; font-size: var(--size-xs); }
+  .sw div:first-child { height: 4.5rem; display: flex; align-items: end; padding: .5rem .75rem; font-weight: 600; font-size: var(--size-sm); }
+  .sw div:last-child { padding: .5rem .75rem; }
+
+  .type-row { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--stone-100); }
+  .type-row span:first-child { font-size: var(--size-xs); color: var(--stone-600); }
+
+  .btn { font: inherit; font-weight: 600; min-height: var(--tap-target); padding: 0 1.25rem; border-radius: var(--round-control); border: 2px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem;
+         transition: background-color var(--duration-quick) var(--curve-standard), transform var(--duration-instant) var(--curve-standard); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--neem-700); color: var(--paper); }
+  .btn-primary:hover { background: var(--neem-800); }
+  .btn-secondary { background: var(--paper); color: var(--neel-700); border-color: var(--neel-700); }
+  .btn-secondary:hover { background: var(--neel-50); }
+  .btn.focus { box-shadow: var(--focus-ring); }
+
+  label { display: block; font-weight: 600; font-size: var(--size-sm); margin-bottom: .375rem; }
+  .hint { font-size: var(--size-sm); color: var(--stone-600); margin-bottom: .5rem; }
+  input { font: inherit; width: 100%; min-height: var(--tap-target); padding: .5rem .875rem; border: 1.5px solid var(--stone-500); border-radius: var(--round-control); background: var(--paper); color: var(--ink); }
+
+  .card { border: 1px solid var(--stone-200); border-radius: var(--round-card); padding: 1.25rem; display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; background: var(--paper); }
+  .avatar { width: 3.5rem; height: 3.5rem; border-radius: var(--round-pill); background: var(--stone-100); display: grid; place-items: center; font-size: var(--size-xs); color: var(--stone-600); text-align: center; }
+  .chip { display: inline-flex; align-items: center; gap: .375rem; border-radius: var(--round-pill); padding: .125rem .625rem; font-size: var(--size-xs); font-weight: 600; }
+
+  .alert { border-radius: var(--round-control); padding: .75rem 1rem; display: flex; gap: .625rem; font-size: var(--size-sm); border-left: 4px solid currentColor; }
+  .alert b { display: block; }
+  .two { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+  .scripts { display: flex; gap: 2.5rem; flex-wrap: wrap; font-size: var(--size-3xl); }
+  .scripts .dev { font-family: "Anek Devanagari"; font-variation-settings: "wdth" 87.5; font-weight: 600; }
+  .scripts .ben { font-family: "Anek Bangla"; font-variation-settings: "wdth" 87.5; font-weight: 600; }
+  footer { background: var(--neel-800); color: var(--paper); padding: 2rem 0; font-size: var(--size-sm); }
+  footer a { color: var(--haldi-300); }
+</style>
+</head>
+<body>
+
+<div class="notice" role="note">
+  <div class="wrap">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    <span><strong>In an emergency, call your local emergency number.</strong> This service is not for emergencies.</span>
+  </div>
+</div>
+
+<header class="wrap hero">
+  <span style="display:inline-flex;align-items:center;gap:.5rem" role="img" aria-label="Nabz (draft logo)"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><g transform="rotate(-30 26 27)"><rect x="17" y="3" width="9" height="22" rx="4.5" fill="#2C5527"/><rect x="28" y="6" width="9" height="19" rx="4.5" fill="#2C5527"/></g><path d="M4 38 H21 C25 38 26 31 30 31 C34 31 35 38 39 38 H44" fill="none" stroke="#2C5527" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="31" r="2.4" fill="#E9B330"/></svg><span class="heading" style="font-size:34px;letter-spacing:-.5px;color:var(--ink)">nabz</span></span>
+  <h1 style="margin-top:2.5rem">See a doctor who listens first.</h1>
+  <p>Find a verified doctor, see the fee before you book, and choose a clinic visit or a video call.</p>
+  <div style="display:flex; gap:.75rem; flex-wrap:wrap; margin-top:2rem">
+    <button class="btn btn-primary">Find a doctor</button>
+    <button class="btn btn-secondary">How we verify doctors</button>
+  </div>
+  <p class="muted" style="font-size:var(--size-xs); margin-top:1.5rem">Brand preview draft. Copy is illustrative, not final.</p>
+</header>
+
+<section><div class="wrap">
+  <h2>Logo (draft)</h2>
+  <div class="logos">
+    <div class="logo-tile"><span style="display:inline-flex;align-items:center;gap:.5rem" role="img" aria-label="Nabz (draft logo)"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><g transform="rotate(-30 26 27)"><rect x="17" y="3" width="9" height="22" rx="4.5" fill="#2C5527"/><rect x="28" y="6" width="9" height="19" rx="4.5" fill="#2C5527"/></g><path d="M4 38 H21 C25 38 26 31 30 31 C34 31 35 38 39 38 H44" fill="none" stroke="#2C5527" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="31" r="2.4" fill="#E9B330"/></svg><span class="heading" style="font-size:34px;letter-spacing:-.5px;color:var(--ink)">nabz</span></span></div>
+    <div class="logo-tile"><img src="logo-mark.svg" alt="Mark 48px" width="48" height="48"><img src="logo-mark.svg" alt="Mark 32px" width="32" height="32"><img src="logo-mark.svg" alt="Mark 16px" width="16" height="16"></div>
+    <div class="logo-tile dark">
+      <svg viewBox="0 0 48 48" width="48" height="48" aria-label="Mark reversed"><g transform="rotate(-30 26 27)"><rect x="17" y="3" width="9" height="22" rx="4.5" fill="#fff"/><rect x="28" y="6" width="9" height="19" rx="4.5" fill="#fff"/></g><path d="M4 38 H21 C25 38 26 31 30 31 C34 31 35 38 39 38 H44" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="31" r="2.4" fill="#F4CD5E"/></svg>
+      <span class="heading" style="color:#fff; font-size:34px; letter-spacing:-.5px">nabz</span>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Colour</h2>
+  <div class="grid swatches">
+    <div class="sw"><div style="background:var(--neem-700);color:var(--paper)">Neem 700</div><div>#2C5527 · primary · white text 8.62:1</div></div>
+    <div class="sw"><div style="background:var(--neem-800);color:var(--paper)">Neem 800</div><div>#213F1E · hover · 11.70:1</div></div>
+    <div class="sw"><div style="background:var(--neem-100);color:var(--neem-800)">Neem 100</div><div>#E1ECE0 · tint</div></div>
+    <div class="sw"><div style="background:var(--neel-700);color:var(--paper)">Neel 700</div><div>#2E3B73 · secondary · 10.56:1</div></div>
+    <div class="sw"><div style="background:var(--neel-800);color:var(--haldi-300)">Neel 800</div><div>#232D57 · footer</div></div>
+    <div class="sw"><div style="background:var(--haldi-400);color:var(--ink)">Haldi 400</div><div>#E9B330 · accent, focus · ink 8.44:1</div></div>
+    <div class="sw"><div style="background:var(--ink);color:var(--paper)">Ink</div><div>#1D221C · text · 16.18:1</div></div>
+    <div class="sw"><div style="background:var(--stone-600);color:var(--paper)">Stone 600</div><div>#545B50 · secondary text · 7.03:1</div></div>
+    <div class="sw"><div style="background:var(--stone-500);color:var(--paper)">Stone 500</div><div>#6E7569 · control borders</div></div>
+    <div class="sw"><div style="background:var(--rice);color:var(--ink)">Rice</div><div>#F6F7F3 · alt background</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Type</h2>
+  <div class="type-row"><span>Display · Anek 600</span><span class="heading" style="font-size:var(--size-5xl)">Care that listens</span></div>
+  <div class="type-row"><span>H1</span><span class="heading" style="font-size:var(--size-4xl)">Find the right doctor</span></div>
+  <div class="type-row"><span>H2</span><span class="heading" style="font-size:var(--size-3xl)">Visit a clinic or call by video</span></div>
+  <div class="type-row"><span>H3</span><span class="heading" style="font-size:var(--size-2xl)">What to expect at your visit</span></div>
+  <div class="type-row"><span>Lead · 20px</span><span style="font-size:var(--size-lg)">Every doctor's registration is checked before they can take bookings.</span></div>
+  <div class="type-row"><span>Body · Noto 18px</span><span style="max-width:var(--measure)">You'll see the consultation fee, languages spoken and next available time before you book. You can cancel for free up to two hours before your appointment.</span></div>
+  <div class="type-row"><span>Small · 16px</span><span style="font-size:var(--size-sm)" class="muted">Secondary information and form hints.</span></div>
+  <div class="type-row"><span>Caption · 14px</span><span style="font-size:var(--size-xs)" class="muted">Legal and captions only. Never smaller than this.</span></div>
+  <div class="scripts" style="margin-top:2rem">
+    <span class="dev">डॉक्टर खोजें</span><span class="ben">ডাক্তার খুঁজুন</span><span class="heading">Find a doctor</span>
+  </div>
+  <p class="muted" style="font-size:var(--size-sm); margin-top:.5rem">The same Anek design across scripts: Devanagari, Bangla, Latin.</p>
+</div></section>
+
+<section style="background:var(--rice)"><div class="wrap grid two">
+  <div>
+    <h2 style="font-size:var(--size-2xl); margin-bottom:1.5rem">Controls</h2>
+    <label for="city">Your city</label>
+    <p class="hint" id="city-hint">We'll show doctors near you first.</p>
+    <input id="city" aria-describedby="city-hint" placeholder="e.g. Kathmandu, Lahore, Dhaka">
+    <div style="display:flex; gap:.75rem; margin-top:1.25rem; flex-wrap:wrap">
+      <button class="btn btn-primary">Search</button>
+      <button class="btn btn-primary focus">Focused</button>
+      <button class="btn btn-secondary">Secondary</button>
+    </div>
+  </div>
+  <div>
+    <h2 style="font-size:var(--size-2xl); margin-bottom:1.5rem">Card</h2>
+    <article class="card">
+      <div class="avatar" aria-hidden="true">Photo</div>
+      <div>
+        <h3 style="font-size:var(--size-xl)">Dr. Placeholder Name</h3>
+        <p class="muted" style="font-size:var(--size-sm)">General physician · [PLACEHOLDER]</p>
+        <p style="margin-top:.5rem; display:flex; gap:.5rem; flex-wrap:wrap">
+          <span class="chip" style="background:var(--success-bg); color:var(--success)">✓ Registration verified</span>
+          <span class="chip" style="background:var(--neel-50); color:var(--neel-700)">Video &amp; clinic</span>
+        </p>
+        <p style="margin-top:.75rem; font-size:var(--size-sm)"><strong>Fee:</strong> [PLACEHOLDER]</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Messages</h2>
+  <div class="grid two" style="gap:1rem">
+    <div class="alert" style="background:var(--success-bg); color:var(--success)"><span aria-hidden="true">✓</span><div><b>Booking confirmed</b><span style="color:var(--ink)">We've sent the details by SMS.</span></div></div>
+    <div class="alert" style="background:var(--warning-bg); color:var(--warning)"><span aria-hidden="true">!</span><div><b>Fee may change</b><span style="color:var(--ink)">The clinic confirms the final fee at the visit.</span></div></div>
+    <div class="alert" style="background:var(--error-bg); color:var(--error)"><span aria-hidden="true">×</span><div><b>Check your phone number</b><span style="color:var(--ink)">Enter 10 digits, without the country code.</span></div></div>
+    <div class="alert" style="background:var(--info-bg); color:var(--info)"><span aria-hidden="true">i</span><div><b>General information only</b><span style="color:var(--ink)">This doesn't replace advice from a doctor.</span></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Footer on Neel 800. <a href="#">Links in Haldi 300</a> (8.67:1).</div></footer>
+</body>
+</html>
