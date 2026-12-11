@@ -119,7 +119,6 @@ const ne: Dictionary = {
       body: "धेरैजसो मानिस आफ्ना आमाबुबा वा आफन्तका लागि बुक गर्छन्। बुक गर्दा उहाँहरूको विवरण थप्न सक्नुहुन्छ, वा हामीलाई फोन गरेर सहयोग गर्न भन्न सक्नुहुन्छ।",
       cta: "हामीलाई फोन गर्न भन्नुहोस्",
       phoneLabel: "वा हामीलाई फोन गर्नुहोस्:",
-      phone: "[PLACEHOLDER फोन नम्बर]",
     },
   },
   doctors: {
@@ -352,9 +351,7 @@ const ne: Dictionary = {
     ways: {
       title: "सम्पर्कका अन्य माध्यम",
       phone: "फोन",
-      phoneValue: "[PLACEHOLDER फोन नम्बर]",
       email: "इमेल",
-      emailValue: "[PLACEHOLDER इमेल ठेगाना]",
       hours: "समय",
       hoursValue: "[PLACEHOLDER खुल्ने समय]",
     },

@@ -5,6 +5,7 @@ import { ArrowLeft, BadgeCheck, Building2, IdCard, Languages, MapPin, UserRound,
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Notice } from "@/components/ui/notice";
+import { telHref } from "@/lib/data/contact";
 import { doctors, getDoctor, spokenLanguages } from "@/lib/data/doctors";
 import { cityLabel, specialtyLabel } from "@/lib/data/directory";
 import { formatFee } from "@/lib/format";
@@ -114,7 +115,11 @@ export default async function DoctorPage({ params }: PageProps<"/[lang]/doctors/
             <p className="mt-2">{listed.bookingBody}</p>
             <dl className="mt-4">
               <dt className="text-sm text-stone-600">{listed.clinicPhone}</dt>
-              <dd className="font-semibold">{doctor.clinicPhone}</dd>
+              <dd>
+                <a href={telHref(doctor.clinicPhone)} className="font-semibold text-primary underline">
+                  {doctor.clinicPhone}
+                </a>
+              </dd>
             </dl>
             <div className="mt-6 border-t border-stone-200 pt-4">
               <h2 className="text-base font-semibold">{listed.claimTitle}</h2>

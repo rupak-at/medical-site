@@ -117,7 +117,6 @@ const en = {
       body: "Many people book for a parent or relative. You can add their details when you book, or ask us to call you and help.",
       cta: "Ask us to call you",
       phoneLabel: "Or call us:",
-      phone: "[PLACEHOLDER phone number]",
     },
   },
   doctors: {
@@ -350,9 +349,7 @@ const en = {
     ways: {
       title: "Other ways to reach us",
       phone: "Phone",
-      phoneValue: "[PLACEHOLDER phone number]",
       email: "Email",
-      emailValue: "[PLACEHOLDER email address]",
       hours: "Hours",
       hoursValue: "[PLACEHOLDER opening hours]",
     },

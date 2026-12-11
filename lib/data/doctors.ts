@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { sampleClinicPhone } from "@/lib/data/contact";
 import type { CitySlug, SpecialtySlug } from "@/lib/data/directory";
 
 /**
@@ -80,7 +81,7 @@ function partner(
 }
 
 function listed(n: number, data: Pick<ListedDoctor, "specialty" | "city" | "languages">): ListedDoctor {
-  return { ...placeholderBase(n, data), affiliation: "listed", clinicPhone: "[CLINIC PHONE PLACEHOLDER]" };
+  return { ...placeholderBase(n, data), affiliation: "listed", clinicPhone: sampleClinicPhone(n) };
 }
 
 export const doctors: readonly Doctor[] = [

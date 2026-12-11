@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Clock, Mail, Phone } from "lucide-react";
 import { CallbackForm } from "@/components/forms/callback-form";
+import { siteContact, telHref } from "@/lib/data/contact";
 import { Container } from "@/components/ui/container";
 import { Notice } from "@/components/ui/notice";
 import { PageHeader } from "@/components/ui/page-header";
@@ -24,8 +25,8 @@ export default async function ContactPage() {
   const { locale, t } = await getDictionary();
   const c = t.contact;
   const ways = [
-    { icon: Phone, label: c.ways.phone, value: c.ways.phoneValue },
-    { icon: Mail, label: c.ways.email, value: c.ways.emailValue },
+    { icon: Phone, label: c.ways.phone, value: siteContact.phone, href: telHref(siteContact.phone) },
+    { icon: Mail, label: c.ways.email, value: siteContact.email, href: `mailto:${siteContact.email}` },
     { icon: Clock, label: c.ways.hours, value: c.ways.hoursValue },
   ];
 
@@ -58,13 +59,21 @@ export default async function ContactPage() {
             {c.ways.title}
           </h2>
           <dl className="mt-4 grid gap-4">
-            {ways.map(({ icon: Icon, label, value }) => (
+            {ways.map(({ icon: Icon, label, value, href }) => (
               <div key={label}>
                 <dt className="flex items-center gap-2 text-sm text-stone-600">
                   <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
                   {label}
                 </dt>
-                <dd className="mt-0.5 pl-7 font-semibold">{value}</dd>
+                <dd className="mt-0.5 pl-7 font-semibold">
+                  {href ? (
+                    <a href={href} className="text-primary underline">
+                      {value}
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

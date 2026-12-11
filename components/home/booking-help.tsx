@@ -1,6 +1,7 @@
 import { PhoneCall } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
+import { siteContact, telHref } from "@/lib/data/contact";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { paths } from "@/lib/navigation";
@@ -21,7 +22,10 @@ export function BookingHelp({ locale, t }: { locale: Locale; t: Dictionary["home
             {t.cta}
           </ButtonLink>
           <p className="text-sm">
-            {t.phoneLabel} <span className="font-semibold">{t.phone}</span>
+            {t.phoneLabel}{" "}
+            <a href={telHref(siteContact.phone)} className="font-semibold text-on-primary underline">
+              {siteContact.phone}
+            </a>
           </p>
         </div>
       </Container>
