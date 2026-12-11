@@ -221,6 +221,7 @@ Rules: body line length is at most **68 characters** (`max-w-measure`). Use tabu
 **Photography**
 - Real people in Nepal in ordinary moments: a daughter on the phone booking for her father, a clinic waiting room in Lalitpur, a video call at a kitchen table, a parent in Pokhara getting an SMS reminder. Natural, soft evening light where possible, to echo the logo. All ages, ethnicities and regions of Nepal, with modest and respectful framing.
 - **Avoid:** stock doctors posing with stethoscopes, doctor cut-outs on pastel tiles, posters with big numbers, mountain-and-prayer-flag tourism clichés, and anyone looking distressed or in pain.
+- **Decision (11 Dec 2026):** the owner approved free-licence stock photos (Pexels) as general imagery until real photos exist, so the site reads as medical at a glance. Credits are in `docs/image-credits.md`. Stock faces are still never shown as specific doctors or patients.
 - **Until licensed photos exist:** use clearly labelled placeholders. **Never present AI-generated or stock faces as real doctors or patients.** Doctor profiles use a neutral placeholder avatar until a real, consented photo is supplied.
 
 **Icons**

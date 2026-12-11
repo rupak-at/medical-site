@@ -39,7 +39,7 @@ export function Trust({
   const notes = [t.notes.nmc, t.notes.fee, t.notes.modes];
 
   return (
-    <section aria-labelledby="trust-title" className="py-section">
+    <section aria-labelledby="trust-title" className="bg-neel-25 py-section">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-start lg:gap-16">
         <div>
           <h2 id="trust-title" className="text-4xl">

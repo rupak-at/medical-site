@@ -22,6 +22,7 @@ const en = {
     number: "102",
     after: "for an ambulance.",
     notService: "Neel is not an emergency service.",
+    helpline: "Booking help:",
   },
   nav: {
     doctors: "Find a doctor",
@@ -46,33 +47,52 @@ const en = {
   home: {
     metaTitle: "Find and book a verified doctor in Nepal",
     hero: {
-      title: "See a doctor, then rest easy.",
-      lead: "Doctors registered with the Nepal Medical Council, fees you can see before you book, and a clinic visit or a video call, in Nepali or English.",
+      badge: "Doctors registered with the Nepal Medical Council",
+      title: "Find and book the right doctor in Nepal",
+      lead: "Search by speciality and city, see the fee before you book, and choose a clinic visit or a video call.",
+      photoAlt: "A smiling doctor in a white coat with a stethoscope",
+      floatVideo: "Video consultations",
+      floatFee: "Fee shown before you book",
     },
     search: {
       heading: "Search for a doctor",
-      /** Word order differs by language, so the selects are placed by these tokens. */
-      sentence: "I'd like to see {specialty} {mode} near {city}.",
-      specialtyLabel: "Who do you need to see?",
-      specialtyAny: "any doctor",
-      modeLabel: "Clinic visit or video call?",
-      modeAny: "in person or by video",
-      modeClinic: "in person",
-      modeVideo: "by video",
-      cityLabel: "Where?",
-      cityAny: "anywhere in Nepal",
-      submit: "Find doctors",
-      callbackPrompt: "Prefer to talk?",
-      callbackLink: "Ask us to call you",
+      specialtyLabel: "Speciality",
+      specialtyAny: "Any speciality",
+      cityLabel: "City",
+      cityAny: "All of Nepal",
+      submit: "Search",
+      popular: "Common concerns:",
     },
-    symptoms: {
-      title: "What's bothering you?",
-      lead: "Start with how you feel. We'll show the kind of doctor who can help.",
-      notSure:
-        "Not sure who to see? Start with a general physician. They can refer you to a specialist if needed.",
+    shortcuts: {
+      label: "Quick links",
+      find: { title: "Find a doctor", body: "Search by speciality and city" },
+      video: { title: "Video consultation", body: "Talk to a doctor from home" },
+      clinic: { title: "Clinic appointment", body: "Book a visit near you" },
+      help: { title: "Help me book", body: "Leave your number, we'll call" },
+    },
+    specialties: {
+      title: "Browse by speciality",
+      lead: "Not sure who to see? Start with a general physician. They can refer you to a specialist if needed.",
+      all: "See all doctors",
+    },
+    video: {
+      title: "See a doctor without leaving home",
+      lead: "Video consultations save a long trip, especially for older parents and people outside the big cities.",
+      points: [
+        "Talk to the doctor on your phone, in Nepali or English",
+        "Good for follow-ups, test reports and questions",
+        "The doctor will tell you if you need to be seen in person",
+      ],
+      cta: "Find video doctors",
+      photoAlt: "A doctor on a tablet screen during a video consultation, seen from the patient's side",
+    },
+    doctors: {
+      title: "Doctors on Neel",
+      lead: "Sample profiles. Real doctors appear here once their registration has been checked.",
+      all: "See all doctors",
     },
     steps: {
-      title: "How booking works",
+      title: "Book in three steps",
       items: [
         {
           title: "Choose a doctor",

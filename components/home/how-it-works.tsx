@@ -9,7 +9,7 @@ import type { Dictionary } from "@/lib/i18n/get-dictionary";
  */
 export function HowItWorks({ locale, t }: { locale: Locale; t: Dictionary["home"]["steps"] }) {
   return (
-    <section aria-labelledby="steps-title" className="bg-rice py-section">
+    <section aria-labelledby="steps-title" className="py-section">
       <Container>
         <h2 id="steps-title" className="text-4xl">
           {t.title}
@@ -21,7 +21,7 @@ export function HowItWorks({ locale, t }: { locale: Locale; t: Dictionary["home"
             <li key={step.title} className="relative flex gap-5 md:block">
               <span
                 aria-hidden="true"
-                className="relative flex size-11 shrink-0 items-center justify-center rounded-pill bg-accent font-heading text-xl text-ink ring-8 ring-rice"
+                className="relative flex size-11 shrink-0 items-center justify-center rounded-pill bg-accent font-heading text-xl text-ink ring-8 ring-paper"
               >
                 {formatNumber(locale, i + 1)}
               </span>

@@ -15,8 +15,10 @@
   --ink: #1c2030;        /* body text, 16.17:1 on paper */
 
   /* ── Colour: Neel (indigo dye), the PRIMARY brand colour ─────── */
+  --neel-25: #f4f6fc;   /* page wash behind white cards; ink on it is 14.97:1 */
   --neel-50: #eef0f8;
   --neel-100: #dce1f1;
+  --neel-500: #3b55c4;   /* bright, clinical indigo: buttons, links, icons; white on it is 6.40:1 */
   --neel-600: #3b4b8f;
   --neel-700: #2e3b73;   /* primary actions, links; white on it is 10.56:1 */
   --neel-800: #232d57;   /* hover / pressed, 13.25:1 */
@@ -36,8 +38,8 @@
   --haldi-400: #e9b330;
 
   /* ── Colour roles: components use these, so the palette can change in one place ── */
-  --primary: var(--neel-700);
-  --primary-strong: var(--neel-800);
+  --primary: var(--neel-500);
+  --primary-strong: var(--neel-700);
   --primary-tint: var(--neel-50);
   --on-primary: var(--paper);
   --secondary: var(--neem-700);
