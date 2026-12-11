@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Neel logo (draft for approval)</title>
+<link rel="stylesheet" href="../../app/tokens.css">
+<style>
+ body{margin:0;padding:36px 44px;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+ h1{font-size:22px;margin:0 0 4px} h2{font-size:15px;margin:28px 0 12px;color:var(--stone-600);font-weight:600}
+ .row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+ .tile{border:1px solid var(--stone-200);border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:22px}
+ .rice{background:var(--rice)} .indigo{background:var(--neel-700);border-color:var(--neel-700)} .deep{background:var(--neel-900,#1A2142);border-color:#1A2142}
+ .tab{display:flex;align-items:center;gap:8px;background:#E8EAF0;border-radius:10px 10px 0 0;padding:8px 14px;font-size:13px;width:200px}
+ .app{width:96px;height:96px;border-radius:22px;background:var(--neel-700);display:grid;place-items:center}
+ .app.light{background:var(--paper);border:1px solid var(--stone-200)}
+</style></head><body>
+<h1>Neel logo: B · Evening lake (refined)</h1>
+<p style="margin:0;color:var(--stone-600)">The sun resting on still water. Indigo for calm, turmeric for warmth. The wordmark is outlined, so it renders the same everywhere.</p>
+
+<h2>Primary lockup</h2>
+<div class="row">
+  <div class="tile"><img src="neel-lockup.svg" width="256" height="96" alt="Neel"></div>
+  <div class="tile indigo"><img src="neel-lockup-reversed.svg" width="256" height="96" alt="Neel reversed"></div>
+</div>
+
+<h2>Bilingual lockup (English + नेपाली)</h2>
+<div class="row"><div class="tile"><img src="neel-lockup-bilingual.svg" width="436" height="96" alt="Neel नील"></div>
+  <div class="tile rice"><img src="neel-lockup-bilingual.svg" width="218" height="48" alt="Neel नील small"></div></div>
+
+<h2>Mark at sizes (96 · 64 · 48 · 32), plus the simplified favicon version (24 · 16)</h2>
+<div class="row"><div class="tile">
+  <img src="neel-mark.svg" width="96" height="96" alt=""><img src="neel-mark.svg" width="64" height="64" alt=""><img src="neel-mark.svg" width="48" height="48" alt=""><img src="neel-mark.svg" width="32" height="32" alt="">
+  <span style="width:1px;height:48px;background:var(--stone-200)"></span>
+  <img src="neel-mark-small.svg" width="24" height="24" alt=""><img src="neel-mark-small.svg" width="16" height="16" alt="">
+</div></div>
+
+<h2>In use</h2>
+<div class="row">
+  <div><div class="tab"><img src="neel-mark-small.svg" width="16" height="16" alt="">Neel · Find a doctor</div></div>
+  <div class="app"><img src="neel-mark-white.svg" width="64" height="64" alt="" onerror="this.remove()"></div>
+  <div class="app light"><img src="neel-mark.svg" width="64" height="64" alt=""></div>
+  <div class="tile" style="padding:12px 18px;gap:12px"><img src="neel-lockup.svg" width="128" height="48" alt=""><span style="color:var(--stone-600);font-size:14px">Header size (48px tall)</span></div>
+</div>
+</body></html>
