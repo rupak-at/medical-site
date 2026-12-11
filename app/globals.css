@@ -1,26 +1,142 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Map brand tokens (app/tokens.css) into Tailwind.
+ * Tailwind's default colours, sizes, radii, shadows and easings are removed on purpose:
+ * components can only use brand values, which keeps hard-coded styling out.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-rice: var(--rice);
+  --color-stone-100: var(--stone-100);
+  --color-stone-200: var(--stone-200);
+  --color-stone-500: var(--stone-500);
+  --color-stone-600: var(--stone-600);
+  --color-ink: var(--ink);
+  --color-neem-50: var(--neem-50);
+  --color-neem-100: var(--neem-100);
+  --color-neem-600: var(--neem-600);
+  --color-neem-700: var(--neem-700);
+  --color-neem-800: var(--neem-800);
+  --color-neel-50: var(--neel-50);
+  --color-neel-100: var(--neel-100);
+  --color-neel-600: var(--neel-600);
+  --color-neel-700: var(--neel-700);
+  --color-neel-800: var(--neel-800);
+  --color-haldi-100: var(--haldi-100);
+  --color-haldi-300: var(--haldi-300);
+  --color-haldi-400: var(--haldi-400);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --font-*: initial;
+  --font-sans: var(--family-body);
+  --font-body: var(--family-body);
+  --font-heading: var(--family-heading);
+
+  --text-*: initial;
+  --text-xs: var(--size-xs);
+  --text-xs--line-height: 1.5;
+  --text-sm: var(--size-sm);
+  --text-sm--line-height: 1.55;
+  --text-base: var(--size-base);
+  --text-base--line-height: var(--lh-body);
+  --text-lg: var(--size-lg);
+  --text-lg--line-height: 1.6;
+  --text-xl: var(--size-xl);
+  --text-xl--line-height: 1.35;
+  --text-2xl: var(--size-2xl);
+  --text-2xl--line-height: 1.25;
+  --text-3xl: var(--size-3xl);
+  --text-3xl--line-height: 1.15;
+  --text-4xl: var(--size-4xl);
+  --text-4xl--line-height: 1.08;
+  --text-5xl: var(--size-5xl);
+  --text-5xl--line-height: 1.02;
+
+  --radius-*: initial;
+  --radius-control: var(--round-control);
+  --radius-card: var(--round-card);
+  --radius-sheet: var(--round-sheet);
+  --radius-pill: var(--round-pill);
+
+  --shadow-*: initial;
+  --shadow-raised: var(--elevation-raised);
+  --shadow-overlay: var(--elevation-overlay);
+
+  --ease-*: initial;
+  --ease-standard: var(--curve-standard);
+  --ease-enter: var(--curve-enter);
+  --ease-exit: var(--curve-exit);
+
+  --spacing-gutter: var(--space-gutter);
+  --spacing-section: var(--space-section);
+  --spacing-tap: var(--tap-target);
+  --container-page: var(--page-max);
+  --container-measure: var(--measure);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    font-family: var(--family-body);
+    font-size: var(--size-base);
+    line-height: var(--lh-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--family-heading);
+    font-variation-settings: "wdth" var(--heading-width);
+    font-weight: 600;
+    line-height: var(--lh-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.08em;
+  }
+
+  /* Visible focus for keyboard users. The transparent outline keeps a ring in forced-colours mode. */
+  :focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: var(--focus-ring);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
 }
