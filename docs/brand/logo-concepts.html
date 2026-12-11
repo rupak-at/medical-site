@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Neel logo concepts (draft)</title>
+<link rel="stylesheet" href="../../app/tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+ body{margin:0;padding:32px 40px;font-family:var(--family-body);color:var(--ink);background:#fff}
+ h1{font:600 28px 'Anek Latin';font-variation-settings:'wdth' 87.5;margin:0 0 4px}
+ .c{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:center;padding:22px 0;border-top:1px solid var(--stone-200)}
+ .c h2{font:600 22px 'Anek Latin';font-variation-settings:'wdth' 87.5;margin:0}
+ .c p{margin:6px 0 0;font-size:15px;color:var(--stone-600);line-height:1.5}
+ .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+ .tile{border:1px solid var(--stone-200);border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:12px;min-height:72px}
+ .dark{background:var(--neel-700);border-color:var(--neel-700)}
+ .wm{font:600 38px 'Anek Latin';font-variation-settings:'wdth' 87.5;letter-spacing:-.5px;color:var(--neel-700)}
+ .dark .wm{color:#fff}
+ .ne{font:600 34px 'Anek Devanagari';font-variation-settings:'wdth' 87.5;color:var(--neel-700)}
+</style></head><body>
+<h1>Neel (नील) logo concepts: draft</h1>
+<p style="margin:0 0 18px;color:var(--stone-600)">Indigo for calm, turmeric for warmth. Each shown at 96 / 48 / 24 / 16 px, reversed, and as a lockup.</p>
+<div id="out"></div>
+<script>
+const I='#2E3B73', H='#E9B330', H3='#F4CD5E';
+const concepts = {
+ 'A · Shelter': ['A rounded doorway, which is also a lowercase “n”, with a warm sun resting safely inside. Care as a calm place to come home to.',
+   c=>`<path d="M11 41 V24 a13 13 0 0 1 26 0 V41" fill="none" stroke="${c.i}" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="31" r="5.5" fill="${c.h}"/>`],
+ 'B · Evening lake': ['A half sun settling on still water, with two soft ripples. Dusk on a lake: the most peaceful moment of the day.',
+   c=>`<path d="M12 27 a12 12 0 0 1 24 0 Z" fill="${c.h}"/><path d="M4 27 H44" stroke="${c.i}" stroke-width="4" stroke-linecap="round"/><path d="M13 34.5 H35" stroke="${c.i}" stroke-width="3.5" stroke-linecap="round"/><path d="M19 41.5 H29" stroke="${c.i}" stroke-width="3.5" stroke-linecap="round"/>`],
+ 'C · Held light': ['Two open hands cupping a small warm light. Being looked after, gently.',
+   c=>`<path d="M6 20 C6 35 13 42 22 42.5" fill="none" stroke="${c.i}" stroke-width="5" stroke-linecap="round"/><path d="M42 20 C42 35 35 42 26 42.5" fill="none" stroke="${c.i}" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="25" r="7" fill="${c.h}"/>`],
+ 'D · Home at dusk': ['A and B combined: the doorway frames a sun setting on a calm horizon. Warm, safe, unhurried.',
+   c=>`<path d="M10 41 V23 a14 14 0 0 1 28 0 V41" fill="none" stroke="${c.i}" stroke-width="4.5" stroke-linecap="round"/><path d="M17 34 a7 7 0 0 1 14 0 Z" fill="${c.h}"/><path d="M15.5 34 H32.5" stroke="${c.i}" stroke-width="3.5" stroke-linecap="round"/>`]
+};
+const svg=(s,n,c)=>`<svg viewBox="0 0 48 48" width="${n}" height="${n}" aria-hidden="true">${s(c)}</svg>`;
+let html='';
+for (const [name,[desc,s]] of Object.entries(concepts)) {
+  const light={i:I,h:H}, dark={i:'#fff',h:H3};
+  html+=`<section class="c"><div><h2>${name}</h2><p>${desc}</p></div><div class="row">
+   <div class="tile">${[96,48,24,16].map(n=>svg(s,n,light)).join('')}</div>
+   <div class="tile dark">${svg(s,48,dark)}<span class="wm">neel</span></div>
+   <div class="tile">${svg(s,48,light)}<span class="wm">neel</span><span class="ne">नील</span></div></div></section>`;
+}
+document.getElementById('out').innerHTML=html;
+</script></body></html>
