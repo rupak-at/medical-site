@@ -186,6 +186,87 @@ const en = {
     disclaimer:
       "Profiles help you choose a doctor. They don't replace a consultation, and Neel doesn't give medical advice.",
   },
+  services: {
+    metaTitle: "Services",
+    metaDescription:
+      "Book clinic visits and video calls with verified doctors in Nepal, book for family members, or ask us to call you and help.",
+    title: "What you can do with Neel",
+    lead: "Neel is a booking service. We help you find a doctor and get an appointment. The care itself comes from the doctor.",
+    items: [
+      {
+        key: "clinic",
+        title: "Book a clinic visit",
+        body: "Choose a doctor near you, pick a time, and see them in person at their clinic or hospital.",
+        cta: "Find clinic doctors",
+      },
+      {
+        key: "video",
+        title: "Book a video call",
+        body: "Talk to a doctor from home on your phone. Useful for follow-ups, reports and questions that don't need an examination. The doctor will tell you if you need to be seen in person.",
+        cta: "Find video doctors",
+      },
+      {
+        key: "family",
+        title: "Book for someone else",
+        body: "Add a parent, child or relative when you book. We'll send reminders to you, and to them if you'd like.",
+        cta: "Book an appointment",
+      },
+      {
+        key: "callback",
+        title: "Get help booking",
+        body: "Not comfortable booking online, or not sure which doctor you need? Leave your number and our team will call you.",
+        cta: "Ask us to call you",
+      },
+    ],
+    specialtiesTitle: "Specialities",
+    specialtiesLead: "Browse doctors by the kind of care you're looking for.",
+    notCovered: {
+      title: "What Neel doesn't do",
+      items: [
+        "We aren't an emergency service. In an emergency, call 102 for an ambulance.",
+        "We don't diagnose, prescribe or give medical advice. Only your doctor can.",
+        "We don't sell medicines or lab tests.",
+      ],
+    },
+  },
+  about: {
+    metaTitle: "About Neel",
+    metaDescription:
+      "Why Neel exists, how we check every doctor's Nepal Medical Council registration, and how we handle your information.",
+    title: "About Neel",
+    lead: "Neel means indigo, the colour of the evening sky over still water. We want booking a doctor to feel that calm: clear choices, honest fees, and no surprises.",
+    why: {
+      title: "Why we're building Neel",
+      body: [
+        "Finding the right doctor in Nepal often means asking around, calling several clinics, and turning up without knowing the fee. Many people also book for parents or relatives who live somewhere else.",
+        "Neel puts the information you need in one place, in Nepali and English, so you can choose with confidence and spend your energy on getting better.",
+      ],
+    },
+    principles: {
+      title: "What we promise",
+      items: [
+        { title: "Only registered doctors", body: "Every doctor's Nepal Medical Council registration is checked before they can take bookings." },
+        { title: "Fees before you book", body: "You see the consultation fee up front, with no hidden booking charge." },
+        { title: "Your choice of language", body: "Everything you need to book is available in Nepali and English." },
+        { title: "Privacy by default", body: "We collect only what the doctor needs and never sell your information." },
+      ],
+    },
+    verify: {
+      title: "How we verify doctors",
+      lead: "Before a doctor's profile goes live, our team:",
+      steps: [
+        { title: "Collects their registration", body: "The doctor gives us their Nepal Medical Council (NMC) registration number and a copy of their certificate." },
+        { title: "Confirms it with the NMC", body: "We check that the registration is current and that the name and speciality match. The NMC doesn't offer a public online lookup, so we confirm directly." },
+        { title: "Checks their identity", body: "We match the certificate to the doctor's official ID." },
+        { title: "Rechecks every year", body: "Registrations are checked again each year. If one lapses, the profile is hidden until it's renewed." },
+      ],
+      note: "The NMC number is shown on every doctor's profile so you can check it yourself.",
+    },
+    company: {
+      title: "Who we are",
+      body: "[PLACEHOLDER: company name, registration number, office address and team details]",
+    },
+  },
   notFound: {
     metaTitle: "Page not found",
     title: "We couldn't find that page",

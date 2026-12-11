@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { DoctorDirectory, DoctorDirectorySkeleton } from "@/components/doctors/doctor-directory";
 import { Container } from "@/components/ui/container";
 import { Notice } from "@/components/ui/notice";
-import { Ripple } from "@/components/ui/ripple";
+import { PageHeader } from "@/components/ui/page-header";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { pageMetadata } from "@/lib/metadata";
 import { paths } from "@/lib/navigation";
@@ -23,9 +23,7 @@ export default async function DoctorsPage({ searchParams }: PageProps<"/[lang]/d
   const { locale, t } = await getDictionary();
   return (
     <Container className="py-10 md:py-14">
-      <h1 className="text-4xl">{t.doctors.title}</h1>
-      <Ripple className="mt-5" />
-      <p className="mt-5 max-w-measure text-lg text-stone-600">{t.doctors.lead}</p>
+      <PageHeader title={t.doctors.title} lead={t.doctors.lead} />
 
       <Notice title={t.doctors.sample.title} tone="warning" className="mt-8">
         <p>{t.doctors.sample.body}</p>
