@@ -85,7 +85,8 @@ Springs, only for things the user drags or presses: `{ type: "spring", bounce: 0
 **9. Header.**
 - It is fixed and always visible (the user's choice).
 - Over the hero it's transparent with white text.
-- After about 24px of scroll it turns to frosted glass (white at about 72% with backdrop blur and a faint hairline), and tightens from 80px to 68px. The tightening is transform-only: the glass layer scales to 0.85 from the top and the row moves up 6px (no height animation).
+- After about 24px of scroll it turns to frosted glass with a 1px hairline edge and slims from 80px to 60px, with the logo at 90%. Slimming is transform-only: the glass layer scales to 0.75 from the top and the row moves up 10px (no height animation).
+- The glass matches what's under it: white at 80% over light sections, navy at 68% with white text over dark ones (any element with class `on-dark`). It crossfades in 500ms.
 - It sits under the emergency bar at the top of the page, then pins to the top.
 
 **10. Mobile menu, dialogs and FAQ.**
