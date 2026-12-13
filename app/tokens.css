@@ -33,8 +33,11 @@
     rgb(11 22 48 / 0.72) 100%
   );
   --scrim-bottom: linear-gradient(180deg, rgb(11 22 48 / 0) 30%, rgb(11 22 48 / 0.8) 100%);
-  --glass: rgb(255 255 255 / 0.72);
-  --glass-edge: 0 1px 0 rgb(11 22 48 / 0.08);
+  /* Header glass: light over light sections, navy over dark ones, each with a hairline edge. */
+  --glass: rgb(255 255 255 / 0.8);
+  --glass-dark: rgb(11 22 48 / 0.68);
+  --glass-edge: inset 0 -1px 0 rgb(11 22 48 / 0.08);
+  --glass-edge-dark: inset 0 -1px 0 rgb(255 255 255 / 0.1);
 
   /* Focus: accent on light surfaces, sun on dark ones (.on-dark switches it). */
   --focus: var(--accent);

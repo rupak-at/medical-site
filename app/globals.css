@@ -24,6 +24,7 @@
   --color-whatsapp-strong: var(--whatsapp-strong);
   --color-whatsapp-icon: var(--whatsapp-icon);
   --color-glass: var(--glass);
+  --color-glass-dark: var(--glass-dark);
 
   --font-*: initial;
   --font-sans: var(--family-sans);
@@ -73,6 +74,7 @@
 
   --shadow-*: initial;
   --shadow-glass: var(--glass-edge);
+  --shadow-glass-dark: var(--glass-edge-dark);
 
   --ease-*: initial;
   --ease-enter: var(--curve-enter);
