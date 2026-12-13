@@ -6,11 +6,11 @@
 <title>Neel preview B: Clear sky</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="preview-base.css">
 <style>
 :root{--bg:#FFFFFF;--ink:#0B1630;--muted:#4B5570;--accent:#2E4BD8;--panel:#0B1630;--line:#E3E7F0;--soft:#F2F4FA;--focus:#2E4BD8;--sun:#F2B544;
---radius-img:22px;--radius-btn:14px;--font-body:'Public Sans',system-ui,sans-serif;--font-display:'Schibsted Grotesk',system-ui,sans-serif}
+--radius-img:22px;--radius-btn:14px;--font-body:'Plus Jakarta Sans',system-ui,sans-serif;--font-display:'Plus Jakarta Sans',system-ui,sans-serif}
 .topbar{font-size:14px;padding:8px 0;background:var(--ink);color:#c9d0e4}
 .topbar a{color:#fff}
 .site-header{color:#fff}
@@ -21,7 +21,7 @@
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing:-.03em;text-decoration:none}
 nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;font-weight:500;font-size:16px}
 .header-cta{min-height:44px;padding:0 18px;font-size:15px}
-.h1{font-family:var(--font-display);font-weight:600;font-size:clamp(56px,9vw,136px);line-height:.92;letter-spacing:-.045em;margin:0}
+.h1{font-family:var(--font-display);font-weight:600;font-size:clamp(56px,9vw,136px);line-height:.92;letter-spacing:-.04em;margin:0}
 .h2{font-family:var(--font-display);font-weight:600;font-size:clamp(40px,4.8vw,72px);line-height:1;letter-spacing:-.035em;margin:0}
 .kicker{font-size:17px;color:var(--muted);max-width:44ch;margin:20px 0 0}
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
@@ -84,7 +84,17 @@ nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;font-weight:500;
 .process li{display:grid;grid-template-columns:52px 1fr;gap:8px}
 .step-num{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);font-weight:600;font-size:15px}
 .process li.is-active .step-num{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-.process h3{font-family:var(--font-display);font-weight:600;font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+.process h3{font-family:var(--font-display);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+.process .h2{font-size:clamp(36px,3.6vw,56px)}
+@media(min-width:960px){
+  .motion .process-sticky{padding:88px 0 32px}
+  .motion .process-list{margin-top:36px;padding-bottom:120px}
+  .motion .process ol{gap:18px}
+  .motion .process li{align-items:center}
+  .motion .process h3{margin:0}
+  .motion .process li p{position:absolute;left:92px;right:0;bottom:24px;opacity:0;transform:translateY(10px);transition:opacity 500ms var(--enter),transform 600ms var(--enter)}
+  .motion .process li.is-active p{opacity:1;transform:none}
+}
 .process p{margin:0;color:#b8c0d8;max-width:40ch}
 
 /* Doctors */
@@ -95,10 +105,8 @@ nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;font-weight:500;
 .doc-card .btn{width:100%;justify-content:center}
 @media(max-width:639px){.doc-card .lg{display:none}.doc-card h3{font-size:18px}.doc-card .langs{font-size:14px}}
 @media(min-width:1100px){.doc-grid{grid-template-columns:repeat(4,1fr)}}
-.doc-photo{position:relative;aspect-ratio:4/5;border-radius:var(--radius-img);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;color:rgba(11,22,48,.28)}
-.doc-photo svg{width:62%;transition:transform 700ms var(--enter)}
-.doc-card:hover .doc-photo svg{transform:translateY(-6px)}
-.doc-photo small{position:absolute;top:14px;left:16px;font-size:12px;color:var(--muted)}
+.doc-photo{position:relative;aspect-ratio:4/5;border-radius:var(--radius-img);overflow:hidden;background:var(--soft)}
+.doc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .doc-card h3{font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-.02em;margin:18px 0 2px}
 .doc-card .role{margin:0;color:var(--muted)}
 .doc-card .langs{margin:2px 0 14px;color:var(--muted);font-size:15px}
@@ -219,19 +227,19 @@ nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;font-weight:500;
   <section class="wrap doctors" id="doctors" aria-labelledby="doctors-title">
     <div class="doctors-head"><div><h2 id="doctors-title" class="h2" data-reveal>Our doctors</h2>
       <p class="kicker" data-reveal="2">Registered with the Nepal Medical Council, and chosen for how well they listen.</p></div>
-      <p class="placeholder-note">Sample profiles. The clinic's real doctors go here.</p></div>
+      <p class="placeholder-note">Sample profiles with stock photos. These are not real doctors.</p></div>
     <ul class="doc-grid"><li class="doc-card" data-reveal="1">
-          <div class="doc-photo" style="background:#E6ECF8"><small>Photo placeholder</small><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="52" r="24" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 150c3-34 20-52 42-52s39 18 42 52" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
-          <h3>Dr. Placeholder Name 1</h3><p class="role">General physician</p><p class="langs">Speaks Nepali and English</p>
+          <div class="doc-photo zoom"><img src="img/32160036.webp" alt="Sample photo for Dr. Sabina Gurung" loading="lazy" decoding="async"></div>
+          <h3>Dr. Sabina Gurung</h3><p class="role">General physician</p><p class="langs">Speaks Nepali, English and Gurung</p>
           <a class="btn btn-ghost" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><span class="lg">Chat on </span>WhatsApp</span></a></li><li class="doc-card" data-reveal="2">
-          <div class="doc-photo" style="background:#EEF0E8"><small>Photo placeholder</small><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="52" r="24" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 150c3-34 20-52 42-52s39 18 42 52" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
-          <h3>Dr. Placeholder Name 2</h3><p class="role">Paediatrician</p><p class="langs">Speaks Nepali and English</p>
+          <div class="doc-photo zoom"><img src="img/19438561.webp" alt="Sample photo for Dr. Rohan Adhikari" loading="lazy" decoding="async"></div>
+          <h3>Dr. Rohan Adhikari</h3><p class="role">Internal medicine</p><p class="langs">Speaks Nepali and English</p>
           <a class="btn btn-ghost" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><span class="lg">Chat on </span>WhatsApp</span></a></li><li class="doc-card" data-reveal="3">
-          <div class="doc-photo" style="background:#F3ECE3"><small>Photo placeholder</small><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="52" r="24" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 150c3-34 20-52 42-52s39 18 42 52" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
-          <h3>Dr. Placeholder Name 3</h3><p class="role">Geriatric medicine</p><p class="langs">Speaks Nepali and English</p>
+          <div class="doc-photo zoom"><img src="img/32254667.webp" alt="Sample photo for Dr. Pratiksha Joshi" loading="lazy" decoding="async"></div>
+          <h3>Dr. Pratiksha Joshi</h3><p class="role">Paediatrician</p><p class="langs">Speaks Nepali, English and Hindi</p>
           <a class="btn btn-ghost" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><span class="lg">Chat on </span>WhatsApp</span></a></li><li class="doc-card" data-reveal="4">
-          <div class="doc-photo" style="background:#E8EEF0"><small>Photo placeholder</small><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="52" r="24" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 150c3-34 20-52 42-52s39 18 42 52" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
-          <h3>Dr. Placeholder Name 4</h3><p class="role">Internal medicine</p><p class="langs">Speaks Nepali and English</p>
+          <div class="doc-photo zoom"><img src="img/15962798.webp" alt="Sample photo for Dr. Nima Lama" loading="lazy" decoding="async"></div>
+          <h3>Dr. Nima Lama</h3><p class="role">Geriatric medicine</p><p class="langs">Speaks Nepali, English and Tamang</p>
           <a class="btn btn-ghost" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><span class="lg">Chat on </span>WhatsApp</span></a></li></ul>
   </section>
 

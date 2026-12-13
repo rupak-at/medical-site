@@ -13,3 +13,7 @@ All photos are from Pexels under the [Pexels licence](https://www.pexels.com/lic
 | img/40436508.webp | https://www.pexels.com/photo/40436508/ |
 | img/14558560.webp | https://www.pexels.com/photo/14558560/ |
 | img/12168307.webp | https://www.pexels.com/photo/12168307/ |
+| img/32160036.webp | https://www.pexels.com/photo/32160036/ |
+| img/19438561.webp | https://www.pexels.com/photo/19438561/ |
+| img/32254667.webp | https://www.pexels.com/photo/32254667/ |
+| img/15962798.webp | https://www.pexels.com/photo/15962798/ |

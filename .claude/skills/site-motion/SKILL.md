@@ -108,6 +108,7 @@ Springs, only for things the user drags or presses: `{ type: "spring", bounce: 0
   - Use `lenis.scrollTo(target, { offset: -headerHeight })` for anchor links.
   - Add `data-lenis-prevent` on any inner scroll area, such as a menu or dialog.
 - Use `will-change` only while something is animating. Never use it as a blanket rule.
+- The process story must fit a 1280×720 viewport: list the step titles and show only the active step's description.
 - Entrance animations must not shift layout. Transforms don't, so keep it that way.
 
 ## Never (these read as cheap or AI-made)

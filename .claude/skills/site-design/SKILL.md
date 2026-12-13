@@ -106,10 +106,11 @@ description: Design brief, rules and decisions for this healthcare demo site (a 
 - 2026-12-13: Neel and its logo are placeholders.
 - 2026-12-13: Motion should be "vibey": image reveals, parallax and a scroll-driven process story. Calm, never flashy.
 - 2026-12-13: **Direction B, "Clear sky", chosen.** The reference is `docs/design/previews/b-clear-sky.html`; build the real site to match it.
-  - Type: Schibsted Grotesk for display (600, tight tracking, down to -0.045em on the hero) and Public Sans for body.
+  - Type: **Plus Jakarta Sans** for everything (the user asked for a rounder face on 2026-12-13). Display at 600 with tight tracking (-0.04em on the hero), body at 400 and 500. The comparison is in `docs/design/previews/screens/font-comparison.jpg`; the alternatives were Nunito, Figtree, Outfit and Roboto.
   - Colour: white, navy ink `#0B1630`, accent blue `#2E4BD8`, soft wash `#F2F4FA`, sun `#F2B544` for small highlights, and WhatsApp green `#1F8F55` only on WhatsApp buttons.
   - Shape: photos with a 22px radius, buttons with a 14px radius.
   - The home page runs in this order: full-screen Himalaya hero; facts strip; word-by-word statement with two drifting photos; services list that swaps a large photo on hover or focus; navy process story; doctor cards; full-bleed "Where we visit" photo band; FAQ; dark rounded closing CTA with photo; four-column footer.
 - 2026-12-13: The user approved the hero as is ("perfect"). Don't change it without asking.
 - 2026-12-13: **Header exception to "Never":** the header stays fixed while scrolling and turns to frosted glass (white at about 72% with backdrop blur) once the page scrolls. It doesn't hide on scroll down. The user asked for this. Glass is allowed on the header only.
-- Pending: whether doctor cards may use stock portraits marked as sample photos. Until then, use tinted placeholder blocks with a silhouette.
+- 2026-12-13: The user approved **stock portraits with synthetic Nepali names** on doctor cards for the demo. The doctors section must always carry a visible note: "Sample profiles with stock photos. These are not real doctors."
+- 2026-12-13: Process story on wide screens: step titles as a list, and only the active step's description, shown in a fixed slot under the list, so it fits a 1280×720 screen.
