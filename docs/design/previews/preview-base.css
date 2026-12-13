@@ -1,0 +1,317 @@
+/* Shared structure and motion classes for the design previews. Each direction sets its own tokens. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Easing and timing --- */
+:root {
+  --enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --standard: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal: 700ms;
+  --image: 1100ms;
+}
+
+/* --- Header that hides on scroll down --- */
+[data-header] {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  transition:
+    transform 500ms var(--enter),
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+[data-header].is-hidden {
+  transform: translateY(-100%);
+}
+@media (max-width: 860px) {
+  [data-header] nav {
+    display: none;
+  }
+}
+.topbar {
+  position: relative;
+  z-index: 21;
+}
+
+/* --- Hero sequence --- */
+.motion [data-hero] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--reveal) var(--enter),
+    transform var(--reveal) var(--enter);
+}
+.motion.hero-in [data-hero] {
+  opacity: 1;
+  transform: none;
+}
+.motion.hero-in [data-hero="2"] { transition-delay: 80ms; }
+.motion.hero-in [data-hero="3"] { transition-delay: 160ms; }
+.motion.hero-in [data-hero="4"] { transition-delay: 300ms; }
+.motion.hero-in [data-hero="5"] { transition-delay: 420ms; }
+.motion [data-hero-image] {
+  transform: scale(1.1);
+  transition: transform 1600ms var(--enter);
+}
+.motion.hero-in [data-hero-image] {
+  transform: scale(1);
+}
+
+/* --- Section reveal --- */
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--reveal) var(--enter),
+    transform var(--reveal) var(--enter);
+}
+.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+.motion [data-reveal="2"] { transition-delay: 90ms; }
+.motion [data-reveal="3"] { transition-delay: 180ms; }
+.motion [data-reveal="4"] { transition-delay: 270ms; }
+
+/* --- Image reveal: a colour panel lifts away (scaleY) while the photo settles --- */
+.img-reveal {
+  position: relative;
+  overflow: hidden;
+}
+.img-reveal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.motion .img-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--panel);
+  transform-origin: top;
+  transition: transform var(--image) var(--standard);
+}
+.motion .img-reveal img {
+  transform: scale(1.14);
+  transition: transform 1600ms var(--enter);
+}
+.motion .img-reveal.is-in::after {
+  transform: scaleY(0);
+}
+.motion .img-reveal.is-in img {
+  transform: scale(1);
+}
+/* Parallax images are moved by JS; give them room. */
+.motion [data-parallax] {
+  will-change: transform;
+  transform: scale(1.18);
+}
+
+/* --- Word-by-word statement --- */
+.motion [data-scrub-words] .w {
+  opacity: 0.18;
+  transition: opacity 200ms linear;
+}
+
+/* --- Process story (sticky on wide screens, stacked on small ones) --- */
+.process {
+  position: relative;
+}
+.process-sticky {
+  display: grid;
+  gap: 48px;
+}
+.process-step-img-inline {
+  max-width: 520px;
+  margin-top: 20px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+}
+.process-step-img-inline img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.process-images {
+  display: none;
+}
+@media (min-width: 960px) {
+  .motion .process {
+    height: calc(var(--steps) * 85vh + 100vh);
+  }
+  .motion .process-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .motion .process-step-img-inline {
+    display: none;
+  }
+  .motion .process-images {
+    display: block;
+    position: relative;
+    height: min(72vh, 680px);
+    overflow: hidden;
+    border-radius: var(--radius-img);
+  }
+  .motion .process-images img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 900ms var(--enter),
+      transform 1400ms var(--enter);
+  }
+  .motion .process-images img.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .motion [data-step] {
+    opacity: 0.32;
+    transition: opacity 500ms var(--enter);
+  }
+  .motion [data-step].is-active {
+    opacity: 1;
+  }
+}
+.progress-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--line);
+}
+.progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.reduced .progress-fill,
+html:not(.motion) .progress-fill {
+  transform: scaleY(1);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 100ms ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 240ms var(--enter);
+}
+.btn:hover svg {
+  transform: translateX(2px);
+}
+.btn-wa {
+  background: #1f8f55;
+  color: #fff;
+}
+.btn-wa:hover {
+  background: #187646;
+}
+
+/* Underline that grows from the left. */
+.link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 400ms var(--enter);
+}
+.link:hover {
+  background-size: 100% 1px;
+}
+
+/* Photo zoom on hover inside its frame. */
+.zoom {
+  overflow: hidden;
+}
+.zoom img {
+  transition: transform 700ms var(--enter);
+}
+.zoom:hover img {
+  transform: scale(1.04);
+}
+
+.placeholder-note {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* Without JS or with reduced motion: a plain sticky header under the emergency bar. */
+html:not(.motion) [data-header] {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+}

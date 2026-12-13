@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neel preview B: Clear sky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="preview-base.css">
+<style>
+:root{--bg:#FFFFFF;--ink:#0B1630;--muted:#4B5570;--accent:#2E4BD8;--panel:#0B1630;--line:#E3E7F0;--soft:#F2F4FA;--focus:#2E4BD8;--sun:#F2B544;
+--radius-img:22px;--radius-btn:14px;--font-body:'Public Sans',system-ui,sans-serif;--font-display:'Schibsted Grotesk',system-ui,sans-serif}
+.topbar{position:relative;z-index:21;font-size:14px;padding:8px 0;background:var(--ink);color:#c9d0e4}
+.topbar a{color:#fff}
+.site-header{color:#fff}
+.site-header.is-solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing:-.03em;text-decoration:none}
+nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;font-weight:500;font-size:16px}
+.header-cta{min-height:44px;padding:0 18px;font-size:15px}
+.h1{font-family:var(--font-display);font-weight:600;font-size:clamp(56px,9vw,136px);line-height:.92;letter-spacing:-.045em;margin:0}
+.h2{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,4.6vw,68px);line-height:1;letter-spacing:-.035em;margin:0}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,48,.35) 0%,rgba(11,22,48,.05) 35%,rgba(11,22,48,.72) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:72px;display:grid;gap:28px}
+@media(min-width:960px){.hero .wrap{grid-template-columns:7fr 4fr;align-items:end}}
+.hero .lead{font-size:20px;max-width:34ch;margin:0 0 28px;color:#e6eaf5}
+.intro{padding:128px 0;display:grid;gap:56px}
+@media(min-width:960px){.intro{grid-template-columns:5fr 6fr;align-items:center}}
+.intro .photo{aspect-ratio:4/5;border-radius:var(--radius-img)}
+.intro p.big{font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0}
+.intro p.muted{color:var(--muted);margin:24px 0 0;max-width:46ch}
+.services{padding:0 0 128px}
+.services-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:48px}
+.feature{display:grid;gap:20px}
+@media(min-width:900px){.feature{grid-template-columns:1.3fr 1fr 1fr}}
+.feature figure{margin:0}
+.feature .frame{border-radius:var(--radius-img);aspect-ratio:3/4}
+.feature figure:first-child .frame{aspect-ratio:auto;height:100%;min-height:420px}
+.feature h3{font-family:var(--font-display);font-weight:600;font-size:24px;letter-spacing:-.02em;margin:18px 0 4px}
+.feature p{margin:0;color:var(--muted)}
+.more{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:900px){.more{grid-template-columns:repeat(3,1fr)}}
+.more li{padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
+.more h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 6px}
+.more p{margin:0;color:var(--muted);font-size:16px}
+.process{background:var(--soft)}
+.process-sticky{padding:96px 0}
+.process-list{position:relative;margin-top:48px;padding-left:32px}
+.process ol{list-style:none;margin:0;padding:0;display:grid;gap:34px}
+.process li{display:grid;grid-template-columns:44px 1fr;gap:8px}
+.step-num{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:15px}
+.process h3{font-family:var(--font-display);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.process p{margin:0;color:var(--muted);max-width:40ch}
+.doctors{padding:128px 0}
+.doctors ul{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:900px){.doctors ul{grid-template-columns:1fr 1fr;column-gap:48px}}
+.doctors li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
+.doc-name{font-family:var(--font-display);font-weight:600;font-size:22px;margin:0}
+.doc-role{margin:2px 0 0;color:var(--muted)}
+.btn-sm{min-height:44px;font-size:15px;padding:0 16px}
+.cta{margin:0 24px 24px;border-radius:32px;background:var(--ink);color:#fff;overflow:hidden;position:relative}
+.cta .inner{position:relative;z-index:1;padding:120px 0}
+.cta .h2{color:#fff;max-width:13ch}
+.cta p{color:#c9d0e4;max-width:40ch;margin:24px 0 36px;font-size:20px}
+.cta .bg{position:absolute;inset:0;opacity:.28}
+.cta .bg img{width:100%;height:100%;object-fit:cover}
+.site-footer{padding:48px 0;font-size:15px;color:var(--muted)}
+.footer-row{display:grid;gap:14px}
+.small{font-size:13px}
+</style>
+</head>
+<body id="top">
+
+
+<div class="topbar"><div class="wrap">In a life-threatening emergency, call <a href="tel:102"><strong>102</strong></a> for an ambulance.</div></div>
+<header data-header class="site-header ">
+  <div class="wrap header-row">
+    <a href="#top" class="brand"><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M8 14a12 12 0 0 1 24 0Z" fill="var(--sun)"/><path d="M4 17.5h32M9 21h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>neel</span></a>
+    <nav aria-label="Main"><ul>
+      <li><a class="link" href="#services">Services</a></li>
+      <li><a class="link" href="#how">How it works</a></li>
+      <li><a class="link" href="#doctors">Doctors</a></li>
+    </ul></nav>
+    <a class="btn btn-wa header-cta" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp us</span></a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <img src="img/36524167.webp" alt="Kathmandu Valley at dusk with the Himalayas behind" class="" data-hero-image fetchpriority="high" loading="lazy" decoding="async">
+    <div class="wrap">
+      <h1 class="h1"><span data-hero="1" style="display:block">Doctors who</span><span data-hero="2" style="display:block">come to you.</span></h1>
+      <div data-hero="3"><p class="lead">Home visits, urgent care and nursing across Kathmandu Valley, arranged in one WhatsApp chat.</p>
+        <a class="btn btn-wa" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat on WhatsApp</span></a></div>
+    </div>
+  </section>
+  <section class="wrap intro">
+    <div class="photo img-reveal"><img src="img/6753268.webp" alt="A health worker taking a blood pressure reading at a bedside" class="" data-parallax="6" loading="lazy" decoding="async"></div>
+    <div><p class="big" data-reveal>Care that fits around your family, not the other way round.</p>
+      <p class="muted" data-reveal="2">No queues, no travelling while unwell. A doctor comes to the home, takes the time to listen, and leaves you with a clear plan.</p></div>
+  </section>
+  <section class="wrap services" id="services" aria-labelledby="services-title">
+    <div class="services-head"><h2 id="services-title" class="h2" data-reveal>What we do</h2><a class="link" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit.">Not sure what you need? Ask us.</a></div>
+    <div class="feature">
+      <figure data-reveal><div class="frame img-reveal zoom"><img src="img/5327659.webp" alt="A doctor holding a stethoscope" class=""  loading="lazy" decoding="async"></div><h3>Home doctor visits</h3><p>A doctor examines, advises and treats at home, without the waiting room.</p></figure>
+      <figure data-reveal="2"><div class="frame img-reveal zoom"><img src="img/14558560.webp" alt="A doctor checking a man's blood pressure" class=""  loading="lazy" decoding="async"></div><h3>Check-ups and tests</h3><p>Blood and urine samples collected at home, with results sent to your phone.</p></figure>
+      <figure data-reveal="3"><div class="frame img-reveal zoom"><img src="img/32768190.webp" alt="An emergency entrance lit up at night" class=""  loading="lazy" decoding="async"></div><h3>Same-day urgent visits</h3><p>For fevers, infections and sudden worries that can't wait for a clinic slot.</p></figure>
+    </div>
+    <ul class="more"><li data-reveal><h3>Nursing at home</h3><p>Wound care, injections, drips and help after a hospital stay.</p></li><li data-reveal><h3>Care plans for older parents</h3><p>Regular visits and one doctor who knows their history.</p></li><li data-reveal><h3>Video consultations</h3><p>A quick call with a doctor for follow-ups and questions.</p></li></ul>
+  </section>
+  
+<section class="process" data-process id="how" style="--steps:4" aria-labelledby="how-title">
+  <div class="process-sticky wrap">
+    <div class="process-text">
+      <h2 id="how-title" class="h2">How a home visit works</h2>
+      <div class="process-list">
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress></div></div>
+        <ol><li data-step><span class="step-num" aria-hidden="true">1</span><div><h3>Message us on WhatsApp</h3><p>Tell us who needs care, where they are, and what's worrying you. A real person replies.</p><div class="process-step-img-inline"><img src="img/40436508.webp" alt="Two hands holding an older person's hand" class=""  loading="lazy" decoding="async"></div></div></li><li data-step><span class="step-num" aria-hidden="true">2</span><div><h3>A doctor comes to your door</h3><p>We confirm a doctor and a time that suits you, then they come to the home with everything they need.</p><div class="process-step-img-inline"><img src="img/6753268.webp" alt="A health worker taking a blood pressure reading at a bedside" class=""  loading="lazy" decoding="async"></div></div></li><li data-step><span class="step-num" aria-hidden="true">3</span><div><h3>Check-up and a clear plan</h3><p>An unhurried examination, tests if they're needed, and a plan explained in plain words.</p><div class="process-step-img-inline"><img src="img/14558560.webp" alt="A doctor checking a man's blood pressure" class=""  loading="lazy" decoding="async"></div></div></li><li data-step><span class="step-num" aria-hidden="true">4</span><div><h3>We stay in touch</h3><p>Results, prescriptions and next steps, followed up on the same WhatsApp chat.</p><div class="process-step-img-inline"><img src="img/39080734.webp" alt="An older woman in Kathmandu greeting with folded hands" class=""  loading="lazy" decoding="async"></div></div></li></ol>
+      </div>
+    </div>
+    <div class="process-images" aria-hidden="true"><img data-step-img src="img/40436508.webp" alt="" class="is-active"><img data-step-img src="img/6753268.webp" alt="" class=""><img data-step-img src="img/14558560.webp" alt="" class=""><img data-step-img src="img/39080734.webp" alt="" class=""></div>
+  </div>
+</section>
+  <section class="wrap doctors" id="doctors" aria-labelledby="doctors-title">
+    <h2 id="doctors-title" class="h2" data-reveal>Our doctors</h2>
+    <p class="placeholder-note">Sample profiles. The clinic's real doctors go here.</p>
+    <ul><li data-reveal><div><p class="doc-name">Dr. Placeholder Name 1</p><p class="doc-role">General physician</p></div><a class="btn btn-wa btn-sm" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat on WhatsApp</span></a></li><li data-reveal><div><p class="doc-name">Dr. Placeholder Name 2</p><p class="doc-role">Paediatrician</p></div><a class="btn btn-wa btn-sm" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat on WhatsApp</span></a></li><li data-reveal><div><p class="doc-name">Dr. Placeholder Name 3</p><p class="doc-role">Geriatric medicine</p></div><a class="btn btn-wa btn-sm" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat on WhatsApp</span></a></li><li data-reveal><div><p class="doc-name">Dr. Placeholder Name 4</p><p class="doc-role">Internal medicine</p></div><a class="btn btn-wa btn-sm" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat on WhatsApp</span></a></li></ul>
+  </section>
+  <section class="cta"><div class="bg"><img src="img/39080734.webp" alt="" class="" data-parallax="6" loading="lazy" decoding="async"></div><div class="wrap inner">
+    <h2 class="h2" data-reveal>Talk to a real person, today.</h2>
+    <p data-reveal="2">Send us a message with who needs care and where. We'll take it from there.</p>
+    <a class="btn btn-wa" data-reveal="3" href="https://wa.me/?text=Hello%20Neel%2C%20I%27d%20like%20to%20arrange%20a%20home%20visit."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat on WhatsApp</span></a>
+  </div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a href="#top" class="brand"><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M8 14a12 12 0 0 1 24 0Z" fill="var(--sun)"/><path d="M4 17.5h32M9 21h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>neel</span></a>
+    <p>In a life-threatening emergency, call <a href="tel:102"><strong>102</strong></a>. Neel's home visits are not an ambulance service.</p>
+    <p class="small">Information on this site is general and doesn't replace a consultation with a doctor. Design preview with placeholder content. Photos: Pexels.</p>
+  </div>
+</footer>
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>
