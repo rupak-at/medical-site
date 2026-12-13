@@ -1,109 +1,94 @@
 import type { Metadata } from "next";
-import { Building2, CircleOff, HeartPulse, PhoneCall, Stethoscope, UsersRound, Video, type LucideIcon } from "lucide-react";
-import { Specialties } from "@/components/home/specialties";
-import { ButtonLink } from "@/components/ui/button-link";
-import { Container } from "@/components/ui/container";
-import { PageBanner } from "@/components/ui/page-banner";
-import { localePath } from "@/lib/i18n/config";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import Image from "next/image";
+import { Check } from "lucide-react";
+import { ImageReveal } from "@/components/motion/image-reveal";
+import { PageTransition } from "@/components/motion/page-transition";
+import { Reveal } from "@/components/motion/reveal";
+import { ClosingCta } from "@/components/sections/closing-cta";
+import { PageIntro } from "@/components/sections/page-intro";
+import { WhatsAppButton } from "@/components/ui/whatsapp-button";
+import { services } from "@/lib/data/services";
+import { disclaimer } from "@/lib/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import { paths } from "@/lib/navigation";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { locale, t } = await getDictionary();
-  return pageMetadata({
-    locale,
-    path: paths.services,
-    title: t.services.metaTitle,
-    description: t.services.metaDescription,
-    siteName: t.meta.siteName,
-  });
-}
+export const metadata: Metadata = pageMetadata({
+  path: paths.services,
+  title: "Services",
+  description:
+    "Home doctor visits, same-day urgent visits, nursing, lab tests at home, care for older parents and video consultations across Kathmandu Valley.",
+});
 
-/** Icon, colour and destination for each service, keyed by the dictionary item's `key`. */
-const serviceLinks: Record<string, { icon: LucideIcon; path: string; tone: string }> = {
-  clinic: { icon: Building2, path: `${paths.doctors}?mode=clinic`, tone: "bg-neel-50 text-primary" },
-  video: { icon: Video, path: `${paths.doctors}?mode=video`, tone: "bg-neem-50 text-secondary" },
-  family: { icon: UsersRound, path: paths.book, tone: "bg-accent-tint text-ink" },
-  callback: { icon: PhoneCall, path: paths.callback, tone: "bg-neel-50 text-primary" },
-};
-
-export default async function ServicesPage() {
-  const { locale, t } = await getDictionary();
-  const s = t.services;
-
+export default function ServicesPage() {
   return (
-    <>
-      <PageBanner
-        trail={[{ label: t.common.home, href: localePath(locale) }, { label: t.nav.services }]}
-        breadcrumbLabel={t.common.breadcrumb}
-        title={s.title}
-        lead={s.lead}
-        icon={HeartPulse}
+    <PageTransition>
+      <PageIntro
+        title="Care that comes to the door"
+        lead="Six ways we look after families across Kathmandu Valley. Each one starts with a WhatsApp message, and a real person replies."
       />
 
-      <Container className="py-10 md:py-14">
-        <ul className="grid gap-4 md:grid-cols-2">
-          {s.items.map((item) => {
-            const { icon: Icon, path, tone } = serviceLinks[item.key];
-            return (
-              <li
-                key={item.key}
-                className="flex flex-col rounded-card border border-stone-200 bg-paper p-6 shadow-raised sm:flex-row sm:gap-5 sm:p-7"
-              >
-                <span className={`flex size-14 shrink-0 items-center justify-center rounded-pill ${tone}`}>
-                  <Icon aria-hidden="true" className="size-7" strokeWidth={1.75} />
-                </span>
-                <div className="mt-4 flex flex-1 flex-col sm:mt-0">
-                  <h2 className="text-2xl">{item.title}</h2>
-                  <p className="mt-2 text-stone-600">{item.body}</p>
-                  <p className="mt-auto pt-5">
-                    <ButtonLink href={localePath(locale, path)} variant="secondary">
-                      {item.cta}
-                    </ButtonLink>
-                  </p>
-                </div>
+      <div className="wrap mt-20 grid gap-16 pb-section lg:mt-28 lg:grid-cols-[3fr_9fr] lg:gap-12">
+        {/* Index of services: sticky on wide screens, a simple list above the content on small ones. */}
+        <nav aria-label="Services on this page" className="lg:sticky lg:top-28 lg:self-start">
+          <ol className="grid gap-1 border-l border-line pl-5 text-sm">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <a href={`#${service.slug}`} className="link-grow py-1 text-muted hover:text-ink">
+                  {service.title}
+                </a>
               </li>
-            );
-          })}
-        </ul>
-      </Container>
+            ))}
+          </ol>
+        </nav>
 
-      <div className="bg-neel-25">
-        <Specialties
-          locale={locale}
-          t={{ title: s.specialtiesTitle, lead: s.specialtiesLead, all: t.home.specialties.all }}
-        />
+        <div className="grid gap-24 lg:gap-32">
+          {services.map((service, i) => (
+            <section
+              key={service.slug}
+              id={service.slug}
+              aria-labelledby={`${service.slug}-title`}
+              className="grid scroll-mt-28 gap-8 md:grid-cols-2 md:items-center md:gap-12"
+            >
+              <ImageReveal className={`aspect-[4/5] rounded-photo ${i % 2 ? "md:order-2" : ""}`}>
+                <Image
+                  src={service.photo.src}
+                  alt={service.photo.alt}
+                  fill
+                  sizes="(min-width: 960px) 36vw, (min-width: 768px) 46vw, 92vw"
+                  className="object-cover"
+                />
+              </ImageReveal>
+              <div>
+                <Reveal as="h2" id={`${service.slug}-title`} className="text-[clamp(2rem,3.4vw,3rem)] leading-[1.05] tracking-[-0.03em]">
+                  {service.title}
+                </Reveal>
+                <Reveal as="p" order={1} className="mt-5 text-lead">
+                  {service.summary}
+                </Reveal>
+                <Reveal as="p" order={2} className="mt-4 text-muted">
+                  {service.detail}
+                </Reveal>
+                <Reveal order={3}>
+                  <ul className="mt-7 grid gap-3 border-t border-line pt-7">
+                    {service.includes.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        <Check aria-hidden="true" strokeWidth={1.8} className="mt-1 size-5 shrink-0 text-accent" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <WhatsAppButton message={service.message} className="mt-8">
+                    Ask about {service.title.toLowerCase()}
+                  </WhatsAppButton>
+                </Reveal>
+              </div>
+            </section>
+          ))}
+          <p className="text-xs text-muted">{disclaimer}</p>
+        </div>
       </div>
 
-      <Container className="grid gap-6 py-section lg:grid-cols-2">
-        <section
-          aria-labelledby="join-title"
-          className="flex flex-col rounded-sheet bg-primary p-6 text-on-primary sm:p-8"
-        >
-          <h2 id="join-title" className="flex items-center gap-3 text-2xl text-on-primary">
-            <Stethoscope aria-hidden="true" className="size-7" strokeWidth={1.75} />
-            {s.join.title}
-          </h2>
-          <p className="mt-3 max-w-measure">{s.join.body}</p>
-          <p className="mt-auto pt-6">
-            <ButtonLink href={localePath(locale, paths.contact)} variant="accent">
-              {s.join.cta}
-            </ButtonLink>
-          </p>
-        </section>
-        <section aria-labelledby="not-covered-title" className="rounded-sheet border border-stone-200 bg-rice p-6 sm:p-8">
-          <h2 id="not-covered-title" className="flex items-center gap-3 text-2xl">
-            <CircleOff aria-hidden="true" className="size-7 text-stone-500" strokeWidth={1.75} />
-            {s.notCovered.title}
-          </h2>
-          <ul className="mt-5 grid list-disc gap-2 pl-6 marker:text-stone-500">
-            {s.notCovered.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-      </Container>
-    </>
+      <ClosingCta title="Not sure which you need?" text="Tell us what's going on and we'll suggest the right kind of visit." />
+    </PageTransition>
   );
 }

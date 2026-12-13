@@ -2,121 +2,131 @@
 @import "./tokens.css";
 
 /*
- * Map brand tokens (app/tokens.css) into Tailwind.
- * Tailwind's default colours, sizes, radii, shadows and easings are removed on purpose:
- * components can only use brand values, which keeps hard-coded styling out.
+ * Map the design tokens (app/tokens.css) into Tailwind.
+ * Tailwind's default palette, fonts, sizes, radii, shadows and easings are removed on purpose,
+ * so components can only use the site's own values.
  */
 @theme inline {
   --color-*: initial;
-  --color-paper: var(--paper);
-  --color-rice: var(--rice);
-  --color-stone-100: var(--stone-100);
-  --color-stone-200: var(--stone-200);
-  --color-stone-500: var(--stone-500);
-  --color-stone-600: var(--stone-600);
+  --color-white: var(--white);
   --color-ink: var(--ink);
-  --color-neem-50: var(--neem-50);
-  --color-neem-100: var(--neem-100);
-  --color-neem-600: var(--neem-600);
-  --color-neem-700: var(--neem-700);
-  --color-neem-800: var(--neem-800);
-  --color-neel-25: var(--neel-25);
-  --color-neel-50: var(--neel-50);
-  --color-neel-100: var(--neel-100);
-  --color-neel-500: var(--neel-500);
-  --color-neel-600: var(--neel-600);
-  --color-neel-700: var(--neel-700);
-  --color-neel-800: var(--neel-800);
-  --color-neel-900: var(--neel-900);
-  --color-primary: var(--primary);
-  --color-primary-strong: var(--primary-strong);
-  --color-primary-tint: var(--primary-tint);
-  --color-on-primary: var(--on-primary);
-  --color-secondary: var(--secondary);
-  --color-secondary-tint: var(--secondary-tint);
+  --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-tint: var(--accent-tint);
-  --color-haldi-100: var(--haldi-100);
-  --color-haldi-300: var(--haldi-300);
-  --color-haldi-400: var(--haldi-400);
-  --color-success: var(--success);
-  --color-success-bg: var(--success-bg);
-  --color-warning: var(--warning);
-  --color-warning-bg: var(--warning-bg);
-  --color-error: var(--error);
-  --color-error-bg: var(--error-bg);
-  --color-info: var(--info);
-  --color-info-bg: var(--info-bg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-sun: var(--sun);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-hairline-dark: var(--hairline-dark);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-strong: var(--whatsapp-strong);
+  --color-whatsapp-icon: var(--whatsapp-icon);
+  --color-glass: var(--glass);
 
   --font-*: initial;
-  --font-sans: var(--family-body);
-  --font-body: var(--family-body);
-  --font-heading: var(--family-heading);
+  --font-sans: var(--family-sans);
 
   --text-*: initial;
-  --text-xs: var(--size-xs);
-  --text-xs--line-height: 1.5;
+  --text-hero: var(--size-hero);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: var(--track-hero);
+  --text-display: var(--size-display);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: var(--track-display);
+  --text-cta: var(--size-cta);
+  --text-cta--line-height: 0.98;
+  --text-cta--letter-spacing: var(--track-display);
+  --text-statement: var(--size-statement);
+  --text-statement--line-height: 1.1;
+  --text-statement--letter-spacing: -0.03em;
+  --text-title: var(--size-title);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+  --text-place: var(--size-place);
+  --text-place--line-height: 1.2;
+  --text-place--letter-spacing: -0.03em;
+  --text-step: var(--size-step);
+  --text-step--line-height: 1.2;
+  --text-step--letter-spacing: var(--track-tight);
+  --text-card: var(--size-card);
+  --text-card--line-height: 1.25;
+  --text-card--letter-spacing: var(--track-tight);
+  --text-lead: var(--size-lead);
+  --text-lead--line-height: 1.5;
+  --text-base: var(--size-base);
+  --text-base--line-height: 1.6;
   --text-sm: var(--size-sm);
   --text-sm--line-height: 1.55;
-  --text-base: var(--size-base);
-  --text-base--line-height: var(--lh-body);
-  --text-lg: var(--size-lg);
-  --text-lg--line-height: 1.6;
-  --text-xl: var(--size-xl);
-  --text-xl--line-height: 1.35;
-  --text-2xl: var(--size-2xl);
-  --text-2xl--line-height: 1.25;
-  --text-3xl: var(--size-3xl);
-  --text-3xl--line-height: 1.15;
-  --text-4xl: var(--size-4xl);
-  --text-4xl--line-height: 1.08;
-  --text-5xl: var(--size-5xl);
-  --text-5xl--line-height: 1.02;
-  --text-hero: var(--size-hero);
-  --text-hero--line-height: 1;
+  --text-button: var(--size-button);
+  --text-button--line-height: 1.2;
+  --text-xs: var(--size-xs);
+  --text-xs--line-height: 1.5;
 
   --radius-*: initial;
-  --radius-control: var(--round-control);
-  --radius-card: var(--round-card);
-  --radius-sheet: var(--round-sheet);
-  --radius-pill: var(--round-pill);
+  --radius-photo: var(--round-photo);
+  --radius-panel: var(--round-panel);
+  --radius-thumb: var(--round-thumb);
+  --radius-button: var(--round-button);
+  --radius-full: 9999px;
 
   --shadow-*: initial;
-  --shadow-raised: var(--elevation-raised);
-  --shadow-overlay: var(--elevation-overlay);
+  --shadow-glass: var(--glass-edge);
 
   --ease-*: initial;
-  --ease-standard: var(--curve-standard);
   --ease-enter: var(--curve-enter);
+  --ease-standard: var(--curve-standard);
   --ease-exit: var(--curve-exit);
 
-  --spacing-gutter: var(--space-gutter);
-  --spacing-section: var(--space-section);
-  --spacing-tap: var(--tap-target);
-  --container-page: var(--page-max);
+  --spacing-section: var(--section);
+  --spacing-header: var(--header-h);
+  --spacing-tap: var(--tap);
+  --spacing-page-top: var(--page-top);
+  --spacing-header-solid: var(--header-h-solid);
+
+  /* 960px, where the layouts go two-column (matches the design previews). */
+  --breakpoint-lg: 60rem;
   --container-measure: var(--measure);
+  --container-page: var(--page-max);
+}
+
+/* The page column: 1320px wide at most, 24px from the edges on small screens. */
+@utility wrap {
+  width: min(100% - 2 * var(--gutter), var(--page-max));
+  margin-inline: auto;
+}
+
+/* Underline that grows from the left on hover (site-motion: links). */
+@utility link-grow {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 400ms var(--curve-enter);
+  &:hover {
+    background-size: 100% 1px;
+  }
 }
 
 @layer base {
   html {
-    background-color: var(--paper);
+    background-color: var(--white);
     color: var(--ink);
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    font-family: var(--family-body);
+    font-family: var(--family-sans);
     font-size: var(--size-base);
-    line-height: var(--lh-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01" off;
   }
 
   h1,
   h2,
-  h3,
-  h4 {
-    font-family: var(--family-heading);
-    font-variation-settings: "wdth" var(--heading-width);
+  h3 {
     font-weight: 600;
-    line-height: var(--lh-heading);
     text-wrap: balance;
   }
 
@@ -124,17 +134,21 @@
     text-wrap: pretty;
   }
 
-
-  a {
-    text-underline-offset: 0.18em;
-    text-decoration-thickness: 0.08em;
+  /* Visible focus for keyboard users; the colour flips to sun on dark surfaces. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  /* Visible focus for keyboard users. The transparent outline keeps a ring in forced-colours mode. */
-  :focus-visible {
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    box-shadow: var(--focus-ring);
+  ::selection {
+    background: var(--sun);
+    color: var(--ink);
+  }
+
+  /* Lenis drives scrolling (its own CSS is imported in SmoothScroll); CSS smooth scrolling would fight it. */
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -152,5 +166,241 @@
     ::view-transition-new(*) {
       animation: none !important;
     }
+  }
+}
+
+/* ── Hero sequence (site-motion 1): CSS only, so it runs before hydration ── */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+  }
+}
+@layer components {
+  .hero-line {
+    animation: rise-in var(--duration-reveal) var(--curve-enter) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 120ms);
+  }
+  .hero-image {
+    animation: settle var(--duration-drift) var(--curve-enter) both;
+  }
+}
+
+/* ── Scroll effects that must stand still for reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  [data-parallax] {
+    transform: none !important;
+  }
+  [data-scrub] > span {
+    opacity: 1 !important;
+  }
+}
+
+/* ── Process story (site-motion 4) ──
+ * Stacked list by default (no JavaScript, small screens, reduced motion).
+ * Once hydrated ([data-enhanced]) on wide screens it pins for a scroll story:
+ * titles as a list, only the active step's text in a fixed slot, photos crossfading. */
+@layer components {
+  .story-list {
+    position: relative;
+    margin-top: 3rem;
+    padding-left: 2rem;
+  }
+  .story-track {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 2px;
+    background: var(--hairline-dark);
+  }
+  .story-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--sun);
+    transform-origin: top;
+  }
+  /* Stacked layout: the line is simply drawn in full. */
+  .story:not([data-enhanced]) .story-fill {
+    transform: none !important;
+  }
+  @media (max-width: 59.99rem), (prefers-reduced-motion: reduce) {
+    .story-fill {
+      transform: none !important;
+    }
+  }
+  .story-steps {
+    display: grid;
+    gap: 2.125rem;
+  }
+  .story-step {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: 0.5rem;
+  }
+  .story-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    border: 1.5px solid var(--sun);
+    background: var(--sun);
+    color: var(--ink);
+    font-size: var(--size-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--duration-base) var(--curve-enter),
+      border-color var(--duration-base) var(--curve-enter),
+      color var(--duration-base) var(--curve-enter);
+  }
+  .story-text {
+    margin-top: 0.375rem;
+    max-width: 40ch;
+    color: var(--on-dark-muted);
+  }
+  .story-inline-photo {
+    position: relative;
+    max-width: 32.5rem;
+    margin-top: 1.25rem;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--round-photo);
+  }
+  .story-stage {
+    display: none;
+  }
+
+  @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+    .story[data-enhanced] {
+      height: calc(var(--steps) * 85vh + 100vh);
+    }
+    .story[data-enhanced] .story-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding-block: 5.5rem 2rem;
+    }
+    .story[data-enhanced] .story-list {
+      margin-top: 2.25rem;
+      padding-bottom: 7.5rem;
+    }
+    .story[data-enhanced] .story-steps {
+      gap: 1.125rem;
+    }
+    .story[data-enhanced] .story-step {
+      align-items: center;
+      opacity: 0.32;
+      transition: opacity 500ms var(--curve-enter);
+    }
+    .story[data-enhanced] .story-step[data-active] {
+      opacity: 1;
+    }
+    .story[data-enhanced] .story-step:not([data-active]) .story-num {
+      background: transparent;
+      border-color: rgb(255 255 255 / 0.4);
+      color: inherit;
+    }
+    .story[data-enhanced] .story-text {
+      position: absolute;
+      left: 5.75rem;
+      right: 0;
+      bottom: 1.5rem;
+      margin: 0;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 500ms var(--curve-enter),
+        transform 600ms var(--curve-enter);
+    }
+    .story[data-enhanced] .story-step[data-active] .story-text {
+      opacity: 1;
+      transform: none;
+    }
+    .story[data-enhanced] .story-inline-photo {
+      display: none;
+    }
+    .story[data-enhanced] .story-stage {
+      display: block;
+      position: relative;
+      height: min(72vh, 42.5rem);
+      overflow: hidden;
+      border-radius: var(--round-photo);
+    }
+    .story-stage > * {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.06);
+      transition:
+        opacity 900ms var(--curve-enter),
+        transform 1400ms var(--curve-enter);
+    }
+    .story-stage > [data-active] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ── FAQ answers fade in (no height animation, per AGENTS.md) ── */
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@layer components {
+  details[open] > .answer {
+    animation: answer-in 500ms var(--curve-enter);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* ── Page transitions (site-motion 11): a quick crossfade, and doctor photos morph ── */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-out) {
+  animation: 180ms var(--curve-exit) both vt-fade-out;
+}
+::view-transition-new(.page-in) {
+  animation: 360ms var(--curve-enter) 120ms both vt-fade-in;
+}
+::view-transition-group(.morph) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--curve-enter);
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }

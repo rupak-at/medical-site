@@ -1,126 +1,116 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BadgeCheck, Building, HeartHandshake, Languages, LockKeyhole, ReceiptText, type LucideIcon } from "lucide-react";
-import { Container } from "@/components/ui/container";
-import { PageBanner } from "@/components/ui/page-banner";
-import { formatNumber } from "@/lib/format";
-import { localePath } from "@/lib/i18n/config";
-import doctorClinic from "@/public/images/doctor-clinic.webp";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { ImageReveal } from "@/components/motion/image-reveal";
+import { PageTransition } from "@/components/motion/page-transition";
+import { Parallax } from "@/components/motion/parallax";
+import { Reveal } from "@/components/motion/reveal";
+import { ClosingCta } from "@/components/sections/closing-cta";
+import { PageIntro } from "@/components/sections/page-intro";
+import { emergencyNumber } from "@/lib/data/contact";
+import { photos } from "@/lib/data/photos";
 import { pageMetadata } from "@/lib/metadata";
 import { paths } from "@/lib/navigation";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { locale, t } = await getDictionary();
-  return pageMetadata({
-    locale,
-    path: paths.about,
-    title: t.about.metaTitle,
-    description: t.about.metaDescription,
-    siteName: t.meta.siteName,
-  });
-}
+export const metadata: Metadata = pageMetadata({
+  path: paths.about,
+  title: "About us",
+  description:
+    "Why Neel brings doctors, nurses and tests to homes across Kathmandu Valley, how we choose our doctors, and what we don't do.",
+});
 
-/** One icon per promise, in the dictionary's order. */
-const principleIcons: readonly LucideIcon[] = [BadgeCheck, ReceiptText, Languages, LockKeyhole];
+const promises = [
+  { title: "We listen first", text: "Visits aren't rushed. The doctor hears the whole story before deciding anything." },
+  { title: "We say when it's an emergency", text: `If something needs a hospital, we tell you plainly and point you to ${emergencyNumber}.` },
+  { title: "We tell you the fee first", text: "You know what a visit costs before you confirm it." },
+  { title: "We keep the family informed", text: "With permission, updates go to the relatives who need them, wherever they live." },
+] as const;
 
-export default async function AboutPage() {
-  const { locale, t } = await getDictionary();
-  const a = t.about;
+const checks = [
+  { title: "Registration", text: "We confirm each doctor's Nepal Medical Council registration before their first visit." },
+  { title: "Conversation", text: "A senior doctor meets every new doctor to talk through how they care for patients at home." },
+  { title: "Shadowed visits", text: "New doctors' first visits are reviewed together with an experienced colleague." },
+  { title: "Feedback", text: "After every visit, families can tell us how it went, and we read every reply." },
+] as const;
 
+export default function AboutPage() {
   return (
-    <>
-      <PageBanner
-        trail={[{ label: t.common.home, href: localePath(locale) }, { label: t.nav.about }]}
-        breadcrumbLabel={t.common.breadcrumb}
-        title={a.title}
-        lead={a.lead}
-        icon={HeartHandshake}
+    <PageTransition>
+      <PageIntro
+        title="The doctor comes to you"
+        lead="When someone is unwell, getting them to a clinic can be the hardest part. So we bring the clinic home. [COMPANY STORY PLACEHOLDER]"
       />
 
-      <Container className="grid items-center gap-10 py-section md:grid-cols-[2fr_3fr] lg:gap-16">
-        <Image
-          src={doctorClinic}
-          alt={a.photoAlt}
-          sizes="(min-width: 768px) 40vw, 100vw"
-          className="aspect-4/5 w-full max-w-sm rounded-sheet object-cover shadow-raised md:max-w-none"
-        />
-        <section aria-labelledby="why-title">
-          <h2 id="why-title" className="text-4xl">
-            {a.why.title}
-          </h2>
-          {a.why.body.map((para) => (
-            <p key={para} className="mt-4 max-w-measure text-lg">
-              {para}
-            </p>
+      <div className="wrap mt-16 lg:mt-24">
+        <ImageReveal className="aspect-[4/5] rounded-photo sm:aspect-[16/9]">
+          <Parallax amount={6} className="size-full">
+            <Image src={photos.blueDoor.src} alt={photos.blueDoor.alt} fill sizes="92vw" className="object-cover" />
+          </Parallax>
+        </ImageReveal>
+      </div>
+
+      <section aria-labelledby="promises-title" className="wrap grid gap-12 py-section lg:grid-cols-[4fr_7fr]">
+        <Reveal as="h2" id="promises-title" className="text-display">
+          What we promise
+        </Reveal>
+        <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+          {promises.map((promise, i) => (
+            <Reveal key={promise.title} order={i} className="border-t border-line pt-6">
+              <dt className="text-card font-semibold">{promise.title}</dt>
+              <dd className="mt-2 text-muted">{promise.text}</dd>
+            </Reveal>
           ))}
-        </section>
-      </Container>
-
-      <section aria-labelledby="principles-title" className="bg-neel-25 py-section">
-        <Container>
-          <h2 id="principles-title" className="text-4xl">
-            {a.principles.title}
-          </h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {a.principles.items.map((item, i) => {
-              const Icon = principleIcons[i] ?? BadgeCheck;
-              return (
-                <li key={item.title} className="rounded-card border border-stone-200 bg-paper p-6 shadow-raised">
-                  <span className="flex size-12 items-center justify-center rounded-pill bg-neel-50 text-primary">
-                    <Icon aria-hidden="true" className="size-6" strokeWidth={1.75} />
-                  </span>
-                  <h3 className="mt-4 text-xl">{item.title}</h3>
-                  <p className="mt-2 text-stone-600">{item.body}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
+        </dl>
       </section>
 
-      {/* Linked from the footer, home page and every doctor profile. */}
-      <section id="how-we-verify" aria-labelledby="verify-title" className="scroll-mt-6 bg-secondary-tint py-section">
-        <Container>
-          <h2 id="verify-title" className="flex items-center gap-3 text-3xl">
-            <BadgeCheck aria-hidden="true" className="size-8 shrink-0 text-secondary" strokeWidth={1.75} />
-            {a.verify.title}
-          </h2>
-          <p className="mt-4 max-w-measure text-lg">{a.verify.lead}</p>
-          <ol className="mt-8 grid gap-6 md:grid-cols-2">
-            {a.verify.steps.map((step, i) => (
-              <li key={step.title} className="flex gap-4 rounded-card bg-paper p-5 shadow-raised sm:p-6">
-                <span
-                  aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-secondary font-heading text-lg text-paper"
-                >
-                  {formatNumber(locale, i + 1)}
-                </span>
-                <div>
-                  <h3 className="text-xl">{step.title}</h3>
-                  <p className="mt-2 text-stone-600">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 max-w-measure font-semibold">{a.verify.note}</p>
-        </Container>
-      </section>
-
-      <Container className="py-section">
-        <section
-          aria-labelledby="company-title"
-          className="flex flex-col gap-4 rounded-sheet border border-dashed border-stone-500 p-6 sm:flex-row sm:items-center sm:p-8"
-        >
-          <Building aria-hidden="true" className="size-10 shrink-0 text-stone-500" strokeWidth={1.5} />
+      <section id="how-we-choose" aria-labelledby="choose-title" className="on-dark bg-ink py-section text-white">
+        <div className="wrap grid gap-14 lg:grid-cols-[5fr_6fr] lg:items-center">
+          <ImageReveal className="aspect-[4/5] rounded-photo">
+            <Image src={photos.stethoscope.src} alt={photos.stethoscope.alt} fill sizes="(min-width: 960px) 40vw, 92vw" className="object-cover" />
+          </ImageReveal>
           <div>
-            <h2 id="company-title" className="text-2xl">
-              {a.company.title}
-            </h2>
-            <p className="mt-2 text-stone-600">{a.company.body}</p>
+            <Reveal as="h2" id="choose-title" className="text-display">
+              How we choose our doctors
+            </Reveal>
+            <ol className="mt-10 grid gap-8">
+              {checks.map((check, i) => (
+                <Reveal as="li" order={i} key={check.title} className="grid grid-cols-[3rem_1fr] gap-2">
+                  <span aria-hidden="true" className="text-step font-semibold text-sun tabular-nums">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-step">{check.title}</h3>
+                    <p className="mt-1 max-w-[46ch] text-on-dark-muted">{check.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ol>
+            <p className="mt-10 text-xs text-on-dark-muted">[PROCESS TO CONFIRM WITH THE CLIENT BEFORE LAUNCH]</p>
           </div>
-        </section>
-      </Container>
-    </>
+        </div>
+      </section>
+
+      <section aria-labelledby="dont-title" className="wrap grid gap-10 py-section lg:grid-cols-[4fr_7fr]">
+        <Reveal as="h2" id="dont-title" className="text-display">
+          What we don&apos;t do
+        </Reveal>
+        <div className="grid gap-6 text-lead">
+          <Reveal as="p">
+            We&apos;re not an ambulance service. In a life-threatening emergency, call{" "}
+            <a href={`tel:${emergencyNumber}`} className="font-semibold underline underline-offset-4">
+              {emergencyNumber}
+            </a>
+            .
+          </Reveal>
+          <Reveal as="p" order={1}>
+            We don&apos;t sell or deliver medicines. When a doctor prescribes something, any pharmacy can fill it.
+          </Reveal>
+          <Reveal as="p" order={2} className="text-muted">
+            The information on this site is general. It doesn&apos;t replace a consultation with a doctor.
+          </Reveal>
+        </div>
+      </section>
+
+      <ClosingCta />
+    </PageTransition>
   );
 }

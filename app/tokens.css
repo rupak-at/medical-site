@@ -1,112 +1,97 @@
 /*
- * Brand design tokens: the single source of truth.
- * Documented in docs/brand.md. Contrast ratios for every text/background pair are listed there.
- * Components must use these (via Tailwind utilities), never raw hex values.
+ * Design tokens for direction B, "Clear sky": the single source of truth.
+ * Decisions are recorded in .claude/skills/site-design (Decisions) and site-motion (Tokens).
+ * Components use these through Tailwind utilities (app/globals.css), never raw values.
+ * Contrast ratios are against the background each pair is used on.
  */
 
 :root {
-  /* ── Colour: neutrals (slightly indigo-tinted to sit with the brand) ── */
-  --paper: #ffffff;      /* page background */
-  --rice: #f7f7f4;       /* alternate section background */
-  --stone-100: #edeef2;  /* subtle fills, disabled backgrounds */
-  --stone-200: #dddfe6;  /* decorative dividers only (not for control borders) */
-  --stone-500: #6c7180;  /* control borders, 4.87:1 on paper (non-text ≥3:1) */
-  --stone-600: #535868;  /* secondary text, 7.09:1 on paper */
-  --ink: #1c2030;        /* body text, 16.17:1 on paper */
+  /* ── Colour ─────────────────────────────────────────────────── */
+  --white: #ffffff;
+  --ink: #0b1630;          /* navy text and dark sections; 17.9:1 on white */
+  --muted: #4b5570;        /* secondary text; 7.4:1 on white, 6.7:1 on soft */
+  --accent: #2e4bd8;       /* links, active states; 6.7:1 on white */
+  --soft: #f2f4fa;         /* alternate section background */
+  --line: #e3e7f0;         /* hairlines on white (decorative) */
+  --line-strong: #d3d9e6;  /* hairlines on soft (decorative) */
+  --sun: #f2b544;          /* small warm highlights on navy; 9.8:1 against ink */
+  --on-dark: #ffffff;
+  --on-dark-soft: #dce2f0; /* body text on navy or on scrimmed photos; 13.8:1 on ink */
+  --on-dark-muted: #b8c0d8;/* secondary text on navy; 9.9:1 on ink */
+  --hairline-dark: rgb(255 255 255 / 0.16);
 
-  /* ── Colour: Neel (indigo dye), the PRIMARY brand colour ─────── */
-  --neel-25: #f4f6fc;   /* page wash behind white cards; ink on it is 14.97:1 */
-  --neel-50: #eef0f8;
-  --neel-100: #dce1f1;
-  --neel-500: #3b55c4;   /* bright, clinical indigo: buttons, links, icons; white on it is 6.40:1 */
-  --neel-600: #3b4b8f;
-  --neel-700: #2e3b73;   /* primary actions, links; white on it is 10.56:1 */
-  --neel-800: #232d57;   /* hover / pressed, 13.25:1 */
-  --neel-900: #1a2142;   /* footer, deep sections, 15.67:1 */
+  /* WhatsApp buttons only. White on #187646 is 5.65:1 (AA for 17px text). */
+  --whatsapp: #187646;
+  --whatsapp-strong: #125a36;
+  --whatsapp-icon: #1f8f55; /* icon on white; 4.1:1 (non-text needs 3:1) */
 
-  /* ── Colour: Neem (leaf green), the SECONDARY colour ─────────── */
-  --neem-50: #f1f6ef;
-  --neem-100: #e1ece0;
-  --neem-600: #3a6b33;
-  --neem-700: #2c5527;   /* secondary emphasis; white on it is 8.62:1 */
-  --neem-800: #213f1e;
+  /* Overlays on photography */
+  --scrim-hero: linear-gradient(
+    180deg,
+    rgb(11 22 48 / 0.35) 0%,
+    rgb(11 22 48 / 0.05) 35%,
+    rgb(11 22 48 / 0.72) 100%
+  );
+  --scrim-bottom: linear-gradient(180deg, rgb(11 22 48 / 0) 30%, rgb(11 22 48 / 0.8) 100%);
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-edge: 0 1px 0 rgb(11 22 48 / 0.08);
 
-  /* ── Colour: Haldi (turmeric), the warm ACCENT ───────────────── */
-  /* Never used as text on light backgrounds; for the logo sun, highlights and the focus ring. */
-  --haldi-100: #fcefc7;
-  --haldi-300: #f4cd5e;
-  --haldi-400: #e9b330;
-
-  /* ── Colour roles: components use these, so the palette can change in one place ── */
-  --primary: var(--neel-500);
-  --primary-strong: var(--neel-700);
-  --primary-tint: var(--neel-50);
-  --on-primary: var(--paper);
-  --secondary: var(--neem-700);
-  --secondary-tint: var(--neem-50);
-  --accent: var(--haldi-400);
-  --accent-tint: var(--haldi-100);
-
-  /* ── Colour: semantic (always paired with an icon + words) ──── */
-  --success: #1e6b52;
-  --success-bg: #e5f3ec;
-  --warning: #7a4e00;
-  --warning-bg: #fdf1d8;
-  --error: #b42318;
-  --error-bg: #fdecea;
-  --info: #2e4c8f;
-  --info-bg: #eaf0fb;
+  /* Focus: accent on light surfaces, sun on dark ones (.on-dark switches it). */
+  --focus: var(--accent);
 
   /* ── Typography ─────────────────────────────────────────────── */
-  /* Families are injected by next/font in app/layout.tsx; these are fallbacks. */
-  --family-heading: var(--font-anek-latin, "Anek Latin"), ui-sans-serif, system-ui, sans-serif;
-  --family-body: var(--font-noto-sans, "Noto Sans"), ui-sans-serif, system-ui, sans-serif;
-  --heading-width: 87.5;  /* Anek Latin wdth axis: semi-condensed */
+  /* Plus Jakarta Sans for everything; injected by next/font in app/layout.tsx. */
+  --family-sans: var(--font-jakarta, "Plus Jakarta Sans"), ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale: 18px body, ~1.25 ratio; the two largest sizes are fluid */
-  --size-xs: 0.875rem;    /* 14px: captions, legal; the minimum size */
-  --size-sm: 1rem;        /* 16px: secondary text, labels */
-  --size-base: 1.125rem;  /* 18px: body */
-  --size-lg: 1.25rem;     /* 20px: lead paragraphs */
-  --size-xl: 1.5rem;      /* 24px: h4 */
-  --size-2xl: 1.875rem;   /* 30px: h3 */
-  --size-3xl: 2.25rem;    /* 36px: h2 */
-  --size-4xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);  /* 40 → 56px: h1 */
-  --size-5xl: clamp(3rem, 2rem + 4vw, 4.5rem);      /* 48 → 72px: display */
-  --size-hero: clamp(3rem, 1.6rem + 5.6vw, 6rem);    /* 48 → 96px: home hero only */
+  --size-hero: clamp(3.5rem, 9vw, 8.5rem);         /* 56 → 136px, home hero */
+  --size-display: clamp(2.5rem, 4.8vw, 4.5rem);    /* 40 → 72px, section titles */
+  --size-cta: clamp(3rem, 6.4vw, 6.25rem);         /* 48 → 100px, closing CTA */
+  --size-statement: clamp(1.875rem, 3.5vw, 3.25rem); /* 30 → 52px, one statement */
+  --size-title: clamp(1.5rem, 2.4vw, 2.125rem);    /* 24 → 34px, list titles */
+  --size-place: clamp(1.625rem, 3vw, 2.75rem);     /* 26 → 44px, area names */
+  --size-step: 1.625rem;   /* 26px */
+  --size-card: 1.375rem;   /* 22px */
+  --size-lead: 1.25rem;    /* 20px */
+  --size-base: 1.125rem;   /* 18px body */
+  --size-sm: 1rem;         /* 16px */
+  --size-button: 1.0625rem; /* 17px */
+  --size-xs: 0.875rem;     /* 14px, the minimum */
 
-  --lh-body: 1.65;
-  --lh-heading: 1.12;
+  --track-hero: -0.04em;
+  --track-display: -0.035em;
+  --track-tight: -0.02em;
+
+  /* ── Layout ─────────────────────────────────────────────────── */
+  --page-max: 82.5rem;     /* 1320px */
+  --gutter: 1.5rem;        /* 24px each side */
+  --section: clamp(5rem, 3rem + 6vw, 8rem);  /* 80 → 128px */
+  --header-h: 5rem;        /* 80px; 68px once scrolled */
+  --header-h-solid: 4.25rem;
+  --page-top: calc(var(--header-h) + clamp(3.5rem, 2rem + 5vw, 7rem)); /* first block on pages without a photo hero */
   --measure: 68ch;
+  --tap: 2.75rem;          /* 44px */
 
-  /* ── Layout & spacing ───────────────────────────────────────── */
-  /* Base unit is Tailwind's default 0.25rem (4px) scale; these are semantic additions. */
-  --space-gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
-  --space-section: clamp(3rem, 2rem + 5vw, 6rem);
-  --page-max: 72rem;
-  --tap-target: 2.75rem;  /* 44px minimum for anything clickable */
+  /* ── Shape ──────────────────────────────────────────────────── */
+  --round-photo: 22px;
+  --round-panel: 32px;
+  --round-thumb: 16px;
+  --round-button: 14px;
 
-  /* ── Radius: hierarchy, not one value for everything ─────────── */
-  --round-control: 0.625rem;  /* 10px: buttons, inputs, selects */
-  --round-card: 1rem;         /* 16px: cards, panels */
-  --round-sheet: 1.5rem;      /* 24px: dialogs, mobile sheets, feature panels */
-  --round-pill: 9999px;       /* chips, badges, avatars only */
-
-  /* ── Elevation: borders for structure, shadows only for floating layers ── */
-  --elevation-raised: 0 1px 2px rgb(29 34 28 / 0.06), 0 1px 3px rgb(29 34 28 / 0.08);
-  --elevation-overlay: 0 2px 6px rgb(29 34 28 / 0.06), 0 16px 40px -12px rgb(29 34 28 / 0.22);
-
-  /* ── Focus ring: ink inner + turmeric outer (haldi alone is 1.92:1 on paper) ── */
-  --focus-ring: 0 0 0 2px var(--ink), 0 0 0 5px var(--haldi-400);
-
-  /* ── Motion: calm, short, transform/opacity only ─────────────── */
-  --duration-instant: 100ms;  /* press feedback */
-  --duration-quick: 160ms;    /* hover, focus, toggles */
-  --duration-base: 240ms;     /* menus, accordions, dialogs */
-  --duration-slow: 360ms;     /* route / view transitions (ceiling) */
-  --curve-standard: cubic-bezier(0.2, 0, 0, 1);
-  --curve-enter: cubic-bezier(0, 0, 0.2, 1);
+  /* ── Motion (mirrored in lib/motion.ts) ─────────────────────── */
+  --duration-instant: 100ms;
+  --duration-quick: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 360ms;
+  --duration-reveal: 700ms;
+  --duration-image: 1100ms;
+  --duration-drift: 1600ms;
+  --curve-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --curve-standard: cubic-bezier(0.65, 0, 0.35, 1);
   --curve-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.on-dark {
+  --focus: var(--sun);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,5 +100,8 @@
     --duration-quick: 0ms;
     --duration-base: 0ms;
     --duration-slow: 0ms;
+    --duration-reveal: 0ms;
+    --duration-image: 0ms;
+    --duration-drift: 0ms;
   }
 }

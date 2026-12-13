@@ -1,28 +1,29 @@
-import { SearchX } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button-link";
-import { Container } from "@/components/ui/container";
-import { localePath } from "@/lib/i18n/config";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { paths } from "@/lib/navigation";
 
-export default async function NotFound() {
-  const { locale, t } = await getDictionary();
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false },
+};
+
+export default function NotFound() {
   return (
-    <section className="bg-neel-25">
-      <Container className="flex flex-col items-center py-section text-center">
-        <title>{`${t.notFound.metaTitle} · ${t.meta.siteName}`}</title>
-        <span className="flex size-28 items-center justify-center rounded-pill bg-paper text-primary shadow-raised">
-          <SearchX aria-hidden="true" className="size-12" strokeWidth={1.5} />
-        </span>
-        <h1 className="mt-8 text-4xl">{t.notFound.title}</h1>
-        <p className="mt-4 max-w-measure text-lg text-stone-600">{t.notFound.body}</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ButtonLink href={localePath(locale)}>{t.notFound.home}</ButtonLink>
-          <ButtonLink href={localePath(locale, paths.doctors)} variant="secondary">
-            {t.common.findDoctor}
-          </ButtonLink>
-        </div>
-      </Container>
-    </section>
+    <div className="wrap flex min-h-[80svh] flex-col justify-center pt-page-top pb-section">
+      <h1 className="hero-line max-w-[14ch] text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.04em]">
+        We couldn&apos;t find that page
+      </h1>
+      <p className="mt-6 max-w-[40ch] text-lead text-muted">The link may be old or mistyped.</p>
+      <div className="mt-10 flex flex-wrap items-center gap-6">
+        <Link
+          href={paths.home}
+          className="inline-flex min-h-13 items-center rounded-button bg-ink px-6 text-button font-semibold text-white transition-[scale] active:scale-98"
+        >
+          Go to the home page
+        </Link>
+        <WhatsAppButton variant="outline">Ask us on WhatsApp</WhatsAppButton>
+      </div>
+    </div>
   );
 }

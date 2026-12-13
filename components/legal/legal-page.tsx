@@ -1,73 +1,45 @@
-import { Scale, ShieldCheck } from "lucide-react";
-import { Container } from "@/components/ui/container";
-import { Notice } from "@/components/ui/notice";
-import { PageBanner } from "@/components/ui/page-banner";
-import { formatNumber } from "@/lib/format";
-import { localePath, type Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/get-dictionary";
+import { PageTransition } from "@/components/motion/page-transition";
 
 /**
- * Structure for a legal page. Section bodies are placeholders on purpose:
- * the final text must come from a lawyer, not be written by the site's developers.
+ * Outline for a legal page. The text must be written by a lawyer before launch:
+ * every section shows a visible placeholder until then.
  */
-export function LegalPage({
-  locale,
-  legal,
-  common,
-  title,
-  sections,
-  kind,
-}: {
-  locale: Locale;
-  legal: Dictionary["legal"];
-  common: Dictionary["common"];
-  title: string;
-  sections: readonly string[];
-  kind: "privacy" | "terms";
-}) {
+export function LegalPage({ title, sections }: { title: string; sections: readonly string[] }) {
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   return (
-    <>
-      <PageBanner
-        trail={[{ label: common.home, href: localePath(locale) }, { label: title }]}
-        breadcrumbLabel={common.breadcrumb}
-        title={title}
-        icon={kind === "privacy" ? ShieldCheck : Scale}
-      />
-      <Container className="grid gap-8 py-10 md:py-14 lg:grid-cols-[16rem_1fr] lg:items-start">
-        <nav aria-labelledby="contents-title" className="rounded-card border border-stone-200 bg-paper p-5 lg:sticky lg:top-6">
-          <h2 id="contents-title" className="text-lg">
-            {legal.contents}
-          </h2>
-          <ol className="mt-3 grid list-none gap-1.5 text-sm">
-            {sections.map((heading, i) => (
-              <li key={heading}>
-                <a href={`#section-${i + 1}`} className="text-primary underline">
-                  {formatNumber(locale, i + 1)}. {heading}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <div className="min-w-0 rounded-sheet border border-stone-200 bg-paper p-5 shadow-raised sm:p-8">
-          <Notice title={legal.draft.title} tone="warning">
-            <p>{legal.draft.body}</p>
-          </Notice>
-          {sections.map((heading, i) => (
-            <section
-              key={heading}
-              id={`section-${i + 1}`}
-              aria-labelledby={`section-${i + 1}-title`}
-              className="mt-10 max-w-measure scroll-mt-6"
-            >
-              <h2 id={`section-${i + 1}-title`} className="text-2xl">
-                {formatNumber(locale, i + 1)}. {heading}
+    <PageTransition>
+      <div className="wrap grid gap-12 pt-page-top pb-section lg:grid-cols-[4fr_8fr]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h1 className="hero-line text-display">{title}</h1>
+          <p className="mt-4 text-sm text-muted">Last updated [DATE PLACEHOLDER]</p>
+          <nav aria-label="On this page" className="mt-10 hidden lg:block">
+            <ol className="grid gap-1.5 text-sm">
+              {sections.map((s) => (
+                <li key={s}>
+                  <a href={`#${slug(s)}`} className="link-grow text-muted hover:text-ink">
+                    {s}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+        <div className="max-w-measure">
+          <p role="note" className="border-l-2 border-sun pl-5 text-muted">
+            This page is an outline for the demo. Its text must be written by a qualified lawyer for Nepal before
+            the site launches.
+          </p>
+          {sections.map((s, i) => (
+            <section key={s} id={slug(s)} aria-labelledby={`${slug(s)}-title`} className="scroll-mt-28 border-b border-line py-10">
+              <h2 id={`${slug(s)}-title`} className="text-card">
+                <span className="mr-3 text-muted tabular-nums">{i + 1}.</span>
+                {s}
               </h2>
-              <p className="mt-3 text-stone-600">{legal.placeholder}</p>
+              <p className="mt-3 text-muted">[LEGAL TEXT PLACEHOLDER]</p>
             </section>
           ))}
         </div>
-      </Container>
-    </>
+      </div>
+    </PageTransition>
   );
 }

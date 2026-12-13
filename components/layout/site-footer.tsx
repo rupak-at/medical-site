@@ -1,68 +1,47 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
-import { Logo } from "@/components/logo";
-import { Container } from "@/components/ui/container";
-import { localePath, type Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/get-dictionary";
+import { Logo } from "@/components/brand/logo";
+import { emergencyNumber, siteContact, telHref } from "@/lib/data/contact";
+import { services } from "@/lib/data/services";
+import { disclaimer } from "@/lib/data/site";
 import { paths } from "@/lib/navigation";
+import { whatsappHref } from "@/lib/whatsapp";
 
-export function SiteFooter({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const href = (path: string) => localePath(locale, path);
-  const groups = [
-    {
-      heading: t.footer.careHeading,
-      links: [
-        { href: href(paths.doctors), label: t.nav.doctors },
-        { href: href(paths.services), label: t.nav.services },
-        { href: href(paths.book), label: t.footer.book },
-      ],
-    },
-    {
-      heading: t.footer.companyHeading,
-      links: [
-        { href: href(paths.about), label: t.nav.about },
-        { href: href(paths.howWeVerify), label: t.footer.howWeVerify },
-        { href: href(paths.contact), label: t.nav.contact },
-      ],
-    },
-    {
-      heading: t.footer.legalHeading,
-      links: [
-        { href: href(paths.privacy), label: t.footer.privacy },
-        { href: href(paths.terms), label: t.footer.terms },
-      ],
-    },
-  ];
+const columns = [
+  {
+    title: "Care",
+    links: services.slice(0, 4).map((s) => ({ label: s.title, href: `${paths.services}#${s.slug}` })),
+  },
+  {
+    title: "Neel",
+    links: [
+      { label: "Doctors", href: paths.doctors },
+      { label: "About", href: paths.about },
+      { label: "Contact", href: paths.contact },
+      { label: "Privacy", href: paths.privacy },
+      { label: "Terms", href: paths.terms },
+    ],
+  },
+] as const;
 
+export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-neel-900 text-paper">
-      <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_2fr]">
-        <div className="max-w-sm">
-          <Logo href={href(paths.home)} label={t.common.homeLabel} reversed height={36} />
-          <p className="mt-4 text-sm">{t.footer.tagline}</p>
-          <p className="mt-6 flex items-start gap-2 text-sm">
-            <Phone aria-hidden="true" className="mt-1 size-4 shrink-0 text-haldi-300" />
-            <span>
-              {t.emergency.before}{" "}
-              <a href="tel:102" className="font-semibold text-haldi-300 underline">
-                {t.emergency.number}
-              </a>{" "}
-              {t.emergency.after}
-            </span>
-          </p>
-        </div>
-
-        <nav aria-label={t.common.footerNav} className="grid gap-8 sm:grid-cols-3">
-          {groups.map((group) => (
-            <div key={group.heading}>
-              <h2 className="font-heading text-lg text-haldi-300">{group.heading}</h2>
-              <ul className="mt-3 space-y-1">
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="inline-flex min-h-tap items-center text-paper underline-offset-4 hover:underline"
-                    >
+    <footer className="pt-24 pb-10 text-sm text-muted">
+      <div className="wrap">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[4fr_2fr_2fr_3fr]">
+          <div>
+            <Link href={paths.home} className="text-ink">
+              <Logo />
+              <span className="sr-only">, home</span>
+            </Link>
+            <p className="mt-4 max-w-[30ch]">Doctors, nurses and tests at home across Kathmandu Valley.</p>
+          </div>
+          {columns.map((column) => (
+            <div key={column.title}>
+              <h2 className="mb-3.5 text-xs font-semibold text-ink">{column.title}</h2>
+              <ul className="grid gap-2.5">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="link-grow hover:text-ink">
                       {link.label}
                     </Link>
                   </li>
@@ -70,14 +49,37 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Dictionary }) {
               </ul>
             </div>
           ))}
-        </nav>
-      </Container>
-
-      <div className="border-t border-paper/15">
-        <Container className="flex flex-col gap-2 py-6 text-sm sm:flex-row sm:justify-between sm:gap-8">
-          <p className="max-w-measure">{t.footer.disclaimer}</p>
-          <p className="shrink-0">{t.footer.copyright}</p>
-        </Container>
+          <div>
+            <h2 className="mb-3.5 text-xs font-semibold text-ink">Talk to us</h2>
+            <ul className="grid gap-2.5 tabular-nums">
+              <li>
+                <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="link-grow hover:text-ink">
+                  WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href={telHref(siteContact.phone)} className="link-grow hover:text-ink">
+                  {siteContact.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${siteContact.email}`} className="link-grow hover:text-ink">
+                  {siteContact.email}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-18 flex flex-wrap justify-between gap-x-10 gap-y-3 border-t border-line pt-6 text-xs">
+          <p className="max-w-[70ch]">
+            In a life-threatening emergency, call{" "}
+            <a href={`tel:${emergencyNumber}`} className="font-semibold text-ink underline underline-offset-2">
+              {emergencyNumber}
+            </a>{" "}
+            for an ambulance. Neel&apos;s home visits are not an ambulance service. {disclaimer}
+          </p>
+          <p>Demo site: sample content, contact details and doctors. Photos: Pexels.</p>
+        </div>
       </div>
     </footer>
   );

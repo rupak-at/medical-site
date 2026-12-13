@@ -1,108 +1,84 @@
 import type { Metadata } from "next";
-import { Clock, Info, Mail, MessagesSquare, Phone, Siren } from "lucide-react";
-import { CallbackForm } from "@/components/forms/callback-form";
-import { siteContact, telHref } from "@/lib/data/contact";
-import { Container } from "@/components/ui/container";
-import { Notice } from "@/components/ui/notice";
-import { PageBanner } from "@/components/ui/page-banner";
-import { localePath } from "@/lib/i18n/config";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import Image from "next/image";
+import { ImageReveal } from "@/components/motion/image-reveal";
+import { PageTransition } from "@/components/motion/page-transition";
+import { Reveal } from "@/components/motion/reveal";
+import { Faq } from "@/components/sections/faq";
+import { PageIntro } from "@/components/sections/page-intro";
+import { WhatsAppButton } from "@/components/ui/whatsapp-button";
+import { emergencyNumber, siteContact, telHref } from "@/lib/data/contact";
+import { photos } from "@/lib/data/photos";
+import { areas, faqs } from "@/lib/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import { paths } from "@/lib/navigation";
+import { whatsappMessages } from "@/lib/whatsapp";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { locale, t } = await getDictionary();
-  return pageMetadata({
-    locale,
-    path: paths.contact,
-    title: t.contact.metaTitle,
-    description: t.contact.metaDescription,
-    siteName: t.meta.siteName,
-  });
-}
+export const metadata: Metadata = pageMetadata({
+  path: paths.contact,
+  title: "Contact us",
+  description:
+    "Message Neel on WhatsApp to arrange a home visit, nursing, lab tests or a video consultation in Kathmandu Valley.",
+});
 
-export default async function ContactPage() {
-  const { locale, t } = await getDictionary();
-  const c = t.contact;
-  const ways = [
-    { icon: Phone, label: c.ways.phone, value: siteContact.phone, href: telHref(siteContact.phone), tone: "bg-neel-50 text-primary" },
-    { icon: Mail, label: c.ways.email, value: siteContact.email, href: `mailto:${siteContact.email}`, tone: "bg-neem-50 text-secondary" },
-    { icon: Clock, label: c.ways.hours, value: c.ways.hoursValue, tone: "bg-accent-tint text-ink" },
+export default function ContactPage() {
+  const details = [
+    { term: "Phone", detail: <a href={telHref(siteContact.phone)} className="link-grow">{siteContact.phone}</a> },
+    { term: "Email", detail: <a href={`mailto:${siteContact.email}`} className="link-grow">{siteContact.email}</a> },
+    { term: "Hours", detail: siteContact.hours },
+    { term: "Home visits", detail: new Intl.ListFormat("en-GB", { type: "conjunction" }).format(areas) },
   ];
 
   return (
-    <>
-      <PageBanner
-        trail={[{ label: t.common.home, href: localePath(locale) }, { label: t.nav.contact }]}
-        breadcrumbLabel={t.common.breadcrumb}
-        title={c.title}
-        lead={c.lead}
-        icon={MessagesSquare}
-      />
+    <PageTransition>
+      <PageIntro
+        title="Talk to us"
+        lead="WhatsApp is the quickest way to reach us. Tell us who needs care, where they are and what's worrying you, and a real person will reply."
+      >
+        <WhatsAppButton />
+      </PageIntro>
 
-      <Container className="py-10 md:py-14">
-        <section aria-labelledby="ways-title">
-          <h2 id="ways-title" className="sr-only">
-            {c.ways.title}
-          </h2>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {ways.map(({ icon: Icon, label, value, href, tone }) => (
-              <li key={label} className="flex items-center gap-4 rounded-card border border-stone-200 bg-paper p-5 shadow-raised">
-                <span className={`flex size-12 shrink-0 items-center justify-center rounded-pill ${tone}`}>
-                  <Icon aria-hidden="true" className="size-6" strokeWidth={1.75} />
-                </span>
-                <p className="min-w-0">
-                  <span className="block text-sm text-stone-600">{label}</span>
-                  {href ? (
-                    <a href={href} className="font-semibold break-words text-primary underline">
-                      {value}
-                    </a>
-                  ) : (
-                    <span className="font-semibold">{value}</span>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+      <div className="wrap mt-16 grid gap-12 pb-section lg:mt-24 lg:grid-cols-[6fr_5fr] lg:items-start lg:gap-20">
+        <ImageReveal className="aspect-[4/3] rounded-photo">
+          <Image src={photos.namaste.src} alt={photos.namaste.alt} fill sizes="(min-width: 960px) 50vw, 92vw" className="object-cover" />
+        </ImageReveal>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-start">
-          {/* Linked as #callback from the home page, header help and empty search results. */}
-          <section
-            id="callback"
-            aria-labelledby="callback-title"
-            className="scroll-mt-6 rounded-sheet border border-stone-200 bg-paper p-5 shadow-raised sm:p-8"
-          >
-            <h2 id="callback-title" className="text-3xl">
-              {c.callback.title}
-            </h2>
-            <p className="mt-3 max-w-measure text-stone-600">{c.callback.lead}</p>
-            <Notice title={t.forms.preview.title} tone="warning" className="mt-6">
-              <p>{t.forms.preview.body}</p>
-            </Notice>
-            <div className="mt-8 max-w-2xl">
-              <CallbackForm
-                defaultLanguage={locale}
-                privacyHref={localePath(locale, paths.privacy)}
-                t={{ contact: c, forms: t.forms, consentLink: t.book.consentLink }}
-              />
-            </div>
-          </section>
+        <div>
+          <Reveal>
+            <h2 className="text-card">Other ways to reach us</h2>
+            <dl className="mt-5 border-t border-line tabular-nums">
+              {details.map((item) => (
+                <div key={item.term} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                  <dt className="text-sm font-semibold">{item.term}</dt>
+                  <dd className="text-muted">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
 
-          <aside className="grid gap-4" aria-label={c.ways.title}>
-            <p className="flex gap-3 rounded-card bg-neel-25 p-5">
-              <Info aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
-              <span>{c.notMedical}</span>
+          <Reveal order={1} className="mt-10 rounded-photo bg-soft p-7">
+            <h2 className="text-card">Arranging care for parents?</h2>
+            <p className="mt-2 text-muted">
+              Many families message us from another city or from abroad. We visit, then keep you updated on the same chat.
             </p>
-            <p className="flex gap-3 rounded-card bg-error-bg p-5">
-              <Siren aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-error" />
-              <span>
-                {t.emergency.before} <strong>{t.emergency.number}</strong> {t.emergency.after} {t.emergency.notService}
-              </span>
+            <WhatsAppButton variant="outline" size="sm" message={whatsappMessages.parents} className="mt-5">
+              Message about your parents
+            </WhatsAppButton>
+          </Reveal>
+
+          <div role="note" className="mt-10 border-l-2 border-sun pl-5">
+            <p className="font-semibold">In a life-threatening emergency, don&apos;t message us.</p>
+            <p className="mt-1 text-muted">
+              Call{" "}
+              <a href={`tel:${emergencyNumber}`} className="font-semibold text-ink underline underline-offset-2">
+                {emergencyNumber}
+              </a>{" "}
+              for an ambulance straight away.
             </p>
-          </aside>
+          </div>
         </div>
-      </Container>
-    </>
+      </div>
+
+      <Faq items={faqs} className="pb-section" />
+    </PageTransition>
   );
 }

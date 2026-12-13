@@ -1,130 +1,94 @@
-import type { Locale } from "@/lib/i18n/config";
-import { sampleClinicPhone } from "@/lib/data/contact";
-import type { CitySlug, SpecialtySlug } from "@/lib/data/directory";
+import type { StaticImageData } from "next/image";
+import anil from "@/assets/photos/doctor-anil-shrestha.webp";
+import maya from "@/assets/photos/doctor-maya-tamang.webp";
+import nima from "@/assets/photos/doctor-nima-lama.webp";
+import pratiksha from "@/assets/photos/doctor-pratiksha-joshi.webp";
+import rohan from "@/assets/photos/doctor-rohan-adhikari.webp";
+import sabina from "@/assets/photos/doctor-sabina-gurung.webp";
 
 /**
- * PLACEHOLDER DIRECTORY. None of these doctors are real.
+ * SAMPLE DOCTORS for the demo. None of them are real.
  *
- * Names, qualifications, NMC numbers and clinics are marked placeholders so the
- * layout can be designed. Fees are sample amounts. Listed (non-partner) profiles
- * must only ever use publicly available information. Replace this module with
- * verified records from the backend before launch (see docs/brand.md).
+ * The names are invented and the portraits are licensed stock photos of models
+ * (credits: docs/image-credits.md). The user approved this for the pitch on 2026-12-13,
+ * on condition that every list of doctors shows `sampleDoctorsNote`.
+ * Registration numbers and qualifications stay as placeholders: never invent credentials.
  */
+export const sampleDoctorsNote = "Sample profiles with stock photos. These are not real doctors.";
 
-export const careModes = ["clinic", "video"] as const;
-export type CareMode = (typeof careModes)[number];
-
-export const spokenLanguages = {
-  nepali: { en: "Nepali" },
-  english: { en: "English" },
-  maithili: { en: "Maithili" },
-  bhojpuri: { en: "Bhojpuri" },
-  newar: { en: "Nepal Bhasa (Newari)" },
-  hindi: { en: "Hindi" },
-} as const satisfies Record<string, Record<Locale, string>>;
-
-export type SpokenLanguage = keyof typeof spokenLanguages;
-
-/**
- * partner: has joined Neel. Registration checked by us, fee shown, bookable online.
- * listed:  public information only. Not affiliated with Neel, not checked by us, not bookable.
- */
-export type Affiliation = "partner" | "listed";
-
-type DoctorBase = {
+export type Doctor = {
   slug: string;
-  /** Marks sample data; the UI shows a notice while any placeholder is listed. */
-  placeholder: true;
-  name: Record<Locale, string>;
-  specialty: SpecialtySlug;
-  city: CitySlug;
-  clinic: Record<Locale, string>;
-  qualifications: string;
-  nmcNumber: string;
-  /** May be empty for listed doctors when public information doesn't say. */
-  languages: readonly SpokenLanguage[];
+  name: string;
+  role: string;
+  languages: readonly string[];
+  photo: StaticImageData;
+  /** One sentence about who they see. */
+  summary: string;
+  focus: readonly string[];
 };
 
-export type PartnerDoctor = DoctorBase & {
-  affiliation: "partner";
-  modes: readonly CareMode[];
-  /** Consultation fee in NPR. Sample amount. */
-  fee: number;
-};
-
-export type ListedDoctor = DoctorBase & {
-  affiliation: "listed";
-  clinicPhone: string;
-};
-
-export type Doctor = PartnerDoctor | ListedDoctor;
-
-function placeholderBase(n: number, data: Pick<DoctorBase, "specialty" | "city" | "languages">): DoctorBase {
-  return {
-    slug: `placeholder-${n}`,
-    placeholder: true,
-    name: { en: `Dr. Placeholder Name ${n}` },
-    clinic: { en: `[CLINIC PLACEHOLDER ${n}]` },
-    qualifications: "[QUALIFICATIONS PLACEHOLDER]",
-    nmcNumber: "[NMC NO. PLACEHOLDER]",
-    ...data,
-  };
-}
-
-function partner(
-  n: number,
-  data: Pick<PartnerDoctor, "specialty" | "city" | "modes" | "languages" | "fee">,
-): PartnerDoctor {
-  const { modes, fee, ...base } = data;
-  return { ...placeholderBase(n, base), affiliation: "partner", modes, fee };
-}
-
-function listed(n: number, data: Pick<ListedDoctor, "specialty" | "city" | "languages">): ListedDoctor {
-  return { ...placeholderBase(n, data), affiliation: "listed", clinicPhone: sampleClinicPhone(n) };
-}
-
-export const doctors: readonly Doctor[] = [
-  partner(1, { specialty: "general-physician", city: "kathmandu", modes: ["clinic", "video"], languages: ["nepali", "english"], fee: 800 }),
-  partner(2, { specialty: "paediatrics", city: "lalitpur", modes: ["clinic"], languages: ["nepali", "newar", "english"], fee: 1000 }),
-  partner(3, { specialty: "gynaecology", city: "pokhara", modes: ["clinic", "video"], languages: ["nepali", "english"], fee: 1200 }),
-  partner(4, { specialty: "dermatology", city: "kathmandu", modes: ["video"], languages: ["nepali", "english", "hindi"], fee: 900 }),
-  partner(5, { specialty: "psychiatry", city: "bhaktapur", modes: ["clinic", "video"], languages: ["nepali", "newar"], fee: 1500 }),
-  partner(6, { specialty: "internal-medicine", city: "biratnagar", modes: ["clinic"], languages: ["nepali", "maithili", "english"], fee: 1000 }),
-  partner(7, { specialty: "orthopaedics", city: "butwal", modes: ["clinic"], languages: ["nepali", "bhojpuri", "hindi"], fee: 1200 }),
-  partner(8, { specialty: "general-physician", city: "nepalgunj", modes: ["clinic", "video"], languages: ["nepali", "hindi"], fee: 600 }),
-  listed(9, { specialty: "general-physician", city: "pokhara", languages: [] }),
-  listed(10, { specialty: "ophthalmology", city: "kathmandu", languages: ["nepali"] }),
-  listed(11, { specialty: "dentistry", city: "dharan", languages: [] }),
-];
-
-/** Doctors who can be booked through Neel. */
-export const partnerDoctors = doctors.filter((d): d is PartnerDoctor => d.affiliation === "partner");
+export const doctors = [
+  {
+    slug: "sabina-gurung",
+    name: "Dr. Sabina Gurung",
+    role: "General physician",
+    languages: ["Nepali", "English", "Gurung"],
+    photo: sabina,
+    summary: "Sees adults at home for everyday illnesses, check-ups and the questions that come after.",
+    focus: ["Everyday illnesses", "Check-ups at home", "Women's health"],
+  },
+  {
+    slug: "rohan-adhikari",
+    name: "Dr. Rohan Adhikari",
+    role: "Internal medicine",
+    languages: ["Nepali", "English"],
+    photo: rohan,
+    summary: "Looks after adults living with long-term conditions, with regular visits at home.",
+    focus: ["Diabetes and blood pressure", "Long-term conditions", "Medicine reviews"],
+  },
+  {
+    slug: "pratiksha-joshi",
+    name: "Dr. Pratiksha Joshi",
+    role: "Paediatrician",
+    languages: ["Nepali", "English", "Hindi"],
+    photo: pratiksha,
+    summary: "Visits babies and children at home, so they can be seen somewhere they feel safe.",
+    focus: ["Children's fevers and infections", "Newborn check-ups", "Growth and feeding questions"],
+  },
+  {
+    slug: "nima-lama",
+    name: "Dr. Nima Lama",
+    role: "Geriatric medicine",
+    languages: ["Nepali", "English", "Tamang"],
+    photo: nima,
+    summary: "Cares for older adults, working closely with the family members who look after them.",
+    focus: ["Care for older adults", "Memory and mobility", "Medicine reviews"],
+  },
+  {
+    slug: "anil-shrestha",
+    name: "Dr. Anil Shrestha",
+    role: "Family medicine",
+    languages: ["Nepali", "English", "Nepal Bhasa"],
+    photo: anil,
+    summary: "Sees the whole family, from grandparents to grandchildren, often in a single visit.",
+    focus: ["Whole-family care", "Follow-up after a hospital stay", "Minor injuries"],
+  },
+  {
+    slug: "maya-tamang",
+    name: "Dr. Maya Tamang",
+    role: "General physician",
+    languages: ["Nepali", "English", "Tamang"],
+    photo: maya,
+    summary: "Leads video consultations for families outside the valley and for follow-ups.",
+    focus: ["Video consultations", "Skin and allergy questions", "Follow-ups"],
+  },
+] as const satisfies readonly Doctor[];
 
 export function getDoctor(slug: string): Doctor | undefined {
   return doctors.find((d) => d.slug === slug);
 }
 
-export function getPartnerDoctor(slug: string): PartnerDoctor | undefined {
-  return partnerDoctors.find((d) => d.slug === slug);
-}
-
-export type DoctorFilters = {
-  specialty?: SpecialtySlug;
-  city?: CitySlug;
-  mode?: CareMode;
-};
-
-/**
- * Matching doctors, partners first. A visit-type filter only matches partners,
- * because we don't know which visit types listed doctors offer.
- */
-export function filterDoctors({ specialty, city, mode }: DoctorFilters): Doctor[] {
-  return doctors
-    .filter(
-      (d) =>
-        (!specialty || d.specialty === specialty) &&
-        (!city || d.city === city) &&
-        (!mode || (d.affiliation === "partner" && d.modes.includes(mode))),
-    )
-    .sort((a, b) => Number(a.affiliation === "listed") - Number(b.affiliation === "listed"));
+/** A ready-made WhatsApp message to consult a named doctor. */
+export function doctorMessage(doctor: Doctor): string {
+  return `Hello Neel, I'd like to consult ${doctor.name}.`;
 }

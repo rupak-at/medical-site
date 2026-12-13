@@ -1,47 +1,42 @@
 import type { Metadata } from "next";
-import { Stethoscope } from "lucide-react";
-import { Suspense } from "react";
-import { DoctorDirectory, DoctorDirectorySkeleton } from "@/components/doctors/doctor-directory";
-import { Container } from "@/components/ui/container";
-import { Notice } from "@/components/ui/notice";
-import { PageBanner } from "@/components/ui/page-banner";
-import { localePath } from "@/lib/i18n/config";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { DoctorCard } from "@/components/doctors/doctor-card";
+import { PageTransition } from "@/components/motion/page-transition";
+import { Reveal } from "@/components/motion/reveal";
+import { ClosingCta } from "@/components/sections/closing-cta";
+import { PageIntro } from "@/components/sections/page-intro";
+import { doctors, sampleDoctorsNote } from "@/lib/data/doctors";
 import { pageMetadata } from "@/lib/metadata";
 import { paths } from "@/lib/navigation";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { locale, t } = await getDictionary();
-  return pageMetadata({
-    locale,
-    path: paths.doctors,
-    title: t.doctors.metaTitle,
-    description: t.doctors.metaDescription,
-    siteName: t.meta.siteName,
-  });
-}
+export const metadata: Metadata = pageMetadata({
+  path: paths.doctors,
+  title: "Our doctors",
+  description:
+    "The doctors who visit homes across Kathmandu Valley. Message any of them on WhatsApp to arrange a visit or a video consultation.",
+});
 
-export default async function DoctorsPage({ searchParams }: PageProps<"/doctors">) {
-  const { locale, t } = await getDictionary();
+export default function DoctorsPage() {
   return (
-    <>
-      <PageBanner
-        trail={[{ label: t.common.home, href: localePath(locale) }, { label: t.doctors.title }]}
-        breadcrumbLabel={t.common.breadcrumb}
-        title={t.doctors.title}
-        lead={t.doctors.lead}
-        icon={Stethoscope}
+    <PageTransition>
+      <PageIntro
+        title="Our doctors"
+        lead="Every doctor's Nepal Medical Council registration is checked before their first visit. Message us about any of them, or ask us to choose."
+      >
+        <p className="max-w-[34ch] text-xs text-muted">{sampleDoctorsNote}</p>
+      </PageIntro>
+
+      <ul className="wrap mt-16 grid grid-cols-2 gap-x-4 gap-y-10 pb-section sm:gap-x-7 lg:mt-24 lg:grid-cols-3">
+        {doctors.map((doctor, i) => (
+          <Reveal as="li" order={i % 3} key={doctor.slug}>
+            <DoctorCard doctor={doctor} headingLevel="h2" />
+          </Reveal>
+        ))}
+      </ul>
+
+      <ClosingCta
+        title="Not sure who to see?"
+        text="Tell us who needs care and what's going on. We'll suggest the right doctor."
       />
-      <Container className="py-8 md:py-12">
-        <Notice title={t.doctors.sample.title} tone="warning">
-          <p>{t.doctors.sample.body}</p>
-        </Notice>
-        <div className="mt-8">
-          <Suspense fallback={<DoctorDirectorySkeleton label={t.doctors.results.loading} />}>
-            <DoctorDirectory locale={locale} t={t.doctors} searchParams={searchParams} />
-          </Suspense>
-        </div>
-      </Container>
-    </>
+    </PageTransition>
   );
 }

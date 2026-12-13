@@ -1,39 +1,37 @@
 import type { Metadata } from "next";
-import { BookingHelp } from "@/components/home/booking-help";
-import { FeaturedDoctors } from "@/components/home/featured-doctors";
+import { Areas } from "@/components/home/areas";
+import { DoctorsPreview } from "@/components/home/doctors-preview";
+import { Facts } from "@/components/home/facts";
 import { Hero } from "@/components/home/hero";
-import { HowItWorks } from "@/components/home/how-it-works";
-import { ServiceShortcuts } from "@/components/home/service-shortcuts";
-import { Specialties } from "@/components/home/specialties";
-import { Trust } from "@/components/home/trust";
-import { VideoConsultation } from "@/components/home/video-consultation";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
-import { pageMetadata } from "@/lib/metadata";
+import { ServicesSection } from "@/components/home/services-section";
+import { Statement } from "@/components/home/statement";
+import { PageTransition } from "@/components/motion/page-transition";
+import { ProcessStory } from "@/components/motion/process-story";
+import { ClosingCta } from "@/components/sections/closing-cta";
+import { Faq } from "@/components/sections/faq";
+import { faqs, homeVisitSteps } from "@/lib/data/site";
+import { pageMetadata, siteName } from "@/lib/metadata";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { locale, t } = await getDictionary();
-  return pageMetadata({
-    locale,
-    path: "/",
-    title: t.meta.defaultTitle,
-    description: t.meta.description,
-    siteName: t.meta.siteName,
-    absoluteTitle: true,
-  });
-}
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: `${siteName}: doctors who come to you in Kathmandu Valley`,
+  description:
+    "Home doctor visits, same-day urgent visits, nursing and lab tests at home across Kathmandu Valley, arranged in one WhatsApp chat.",
+  absoluteTitle: true,
+});
 
-export default async function HomePage() {
-  const { locale, t } = await getDictionary();
+export default function HomePage() {
   return (
-    <>
-      <Hero locale={locale} t={t.home} />
-      <ServiceShortcuts locale={locale} t={t.home.shortcuts} />
-      <Specialties locale={locale} t={t.home.specialties} />
-      <VideoConsultation locale={locale} t={t.home.video} />
-      <FeaturedDoctors locale={locale} t={t.home.doctors} labels={t.doctors} />
-      <HowItWorks locale={locale} t={t.home.steps} />
-      <Trust locale={locale} t={t.home.trust} labels={t.doctors} />
-      <BookingHelp locale={locale} t={t.home.help} />
-    </>
+    <PageTransition>
+      <Hero />
+      <Facts />
+      <Statement />
+      <ServicesSection />
+      <ProcessStory id="how" title="How a home visit works" steps={homeVisitSteps} />
+      <DoctorsPreview />
+      <Areas />
+      <Faq items={faqs} className="py-section" />
+      <ClosingCta />
+    </PageTransition>
   );
 }
