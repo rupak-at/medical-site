@@ -1,4 +1,4 @@
-// English strings. The Nepali dictionary must have exactly the same shape (enforced by the Dictionary type).
+// Site copy (English only).
 const en = {
   meta: {
     siteName: "Neel",
@@ -11,7 +11,6 @@ const en = {
     homeLabel: "Neel home",
     menu: "Menu",
     closeMenu: "Close menu",
-    language: "Language",
     bookAppointment: "Book appointment",
     findDoctor: "Find a doctor",
     mainNav: "Main",
@@ -272,7 +271,7 @@ const en = {
       title: "Why we're building Neel",
       body: [
         "Finding the right doctor in Nepal often means asking around, calling several clinics, and turning up without knowing the fee. Many people also book for parents or relatives who live somewhere else.",
-        "Neel puts the information you need in one place, in Nepali and English, so you can choose with confidence and spend your energy on getting better.",
+        "Neel puts the information you need in one place, so you can choose with confidence and spend your energy on getting better.",
       ],
     },
     principles: {
@@ -280,7 +279,7 @@ const en = {
       items: [
         { title: "Only registered doctors", body: "Every doctor's Nepal Medical Council registration is checked before they can take bookings." },
         { title: "Fees before you book", body: "You see the consultation fee up front, with no hidden booking charge." },
-        { title: "Your choice of language", body: "Everything you need to book is available in Nepali and English." },
+        { title: "Plain language", body: "No jargon. Every page is written so anyone can follow it." },
         { title: "Privacy by default", body: "We collect only what the doctor needs and never sell your information." },
       ],
     },

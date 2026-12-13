@@ -154,15 +154,3 @@
     }
   }
 }
-
-/*
- * Nepali (Devanagari) needs more line height than Latin for the headline bar and vowel marks.
- * Deliberately unlayered so it wins over Tailwind's text-size utilities, which set their own line height.
- */
-:lang(ne) {
-  line-height: var(--lh-body-ne);
-}
-
-:lang(ne) :is(h1, h2, h3, h4) {
-  line-height: var(--lh-heading-ne);
-}

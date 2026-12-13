@@ -1,12 +1,11 @@
-import { localeInfo, type Locale } from "@/lib/i18n/config";
+import { siteLang, type Locale } from "@/lib/i18n/config";
 
-/** Locale-aware number: Devanagari digits in Nepali (१,५००), Latin in English (1,500). */
-export function formatNumber(locale: Locale, value: number): string {
-  return new Intl.NumberFormat(localeInfo[locale].htmlLang).format(value);
+/** Number with thousands separators, e.g. 1,500. (`locale` kept for older call sites.) */
+export function formatNumber(_locale: Locale, value: number): string {
+  return new Intl.NumberFormat(siteLang).format(value);
 }
 
-/** Consultation fee in Nepali rupees, e.g. "Rs 1,500" / "रु १,५००". */
+/** Fee in Nepali rupees, e.g. "Rs 1,500". */
 export function formatFee(locale: Locale, amount: number): string {
-  const prefix = locale === "ne" ? "रु" : "Rs";
-  return `${prefix} ${formatNumber(locale, amount)}`;
+  return `Rs ${formatNumber(locale, amount)}`;
 }

@@ -21,7 +21,7 @@ export function generateStaticParams() {
   return doctors.map((d) => ({ slug: d.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/doctors/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/doctors/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const doctor = getDoctor(slug);
   if (!doctor) return {};
@@ -57,7 +57,7 @@ function DetailCard({ id, icon: Icon, title, children }: { id: string; icon: typ
   );
 }
 
-export default async function DoctorPage({ params }: PageProps<"/[lang]/doctors/[slug]">) {
+export default async function DoctorPage({ params }: PageProps<"/doctors/[slug]">) {
   const { slug } = await params;
   const doctor = getDoctor(slug);
   if (!doctor) notFound();

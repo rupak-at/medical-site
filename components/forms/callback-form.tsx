@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { requestCallback } from "@/app/[lang]/contact/actions";
+import { requestCallback } from "@/app/contact/actions";
 import { CheckboxField, RadioGroup, TextField, fieldId } from "@/components/forms/fields";
 import { ErrorSummary, PreviewDone } from "@/components/forms/form-feedback";
 import { buttonClasses } from "@/components/ui/button-link";

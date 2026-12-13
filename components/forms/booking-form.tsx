@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { requestAppointment } from "@/app/[lang]/book/actions";
+import { requestAppointment } from "@/app/book/actions";
 import { CheckboxField, RadioGroup, SelectField, TextField, fieldId } from "@/components/forms/fields";
 import { ErrorSummary, PreviewDone } from "@/components/forms/form-feedback";
 import { buttonClasses } from "@/components/ui/button-link";

@@ -15,12 +15,12 @@ export const careModes = ["clinic", "video"] as const;
 export type CareMode = (typeof careModes)[number];
 
 export const spokenLanguages = {
-  nepali: { en: "Nepali", ne: "नेपाली" },
-  english: { en: "English", ne: "अंग्रेजी" },
-  maithili: { en: "Maithili", ne: "मैथिली" },
-  bhojpuri: { en: "Bhojpuri", ne: "भोजपुरी" },
-  newar: { en: "Nepal Bhasa (Newari)", ne: "नेपाल भाषा" },
-  hindi: { en: "Hindi", ne: "हिन्दी" },
+  nepali: { en: "Nepali" },
+  english: { en: "English" },
+  maithili: { en: "Maithili" },
+  bhojpuri: { en: "Bhojpuri" },
+  newar: { en: "Nepal Bhasa (Newari)" },
+  hindi: { en: "Hindi" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type SpokenLanguage = keyof typeof spokenLanguages;
@@ -60,12 +60,11 @@ export type ListedDoctor = DoctorBase & {
 export type Doctor = PartnerDoctor | ListedDoctor;
 
 function placeholderBase(n: number, data: Pick<DoctorBase, "specialty" | "city" | "languages">): DoctorBase {
-  const neDigit = new Intl.NumberFormat("ne").format(n);
   return {
     slug: `placeholder-${n}`,
     placeholder: true,
-    name: { en: `Dr. Placeholder Name ${n}`, ne: `डा. नमुना नाम ${neDigit}` },
-    clinic: { en: `[CLINIC PLACEHOLDER ${n}]`, ne: `[नमुना क्लिनिक ${neDigit}]` },
+    name: { en: `Dr. Placeholder Name ${n}` },
+    clinic: { en: `[CLINIC PLACEHOLDER ${n}]` },
     qualifications: "[QUALIFICATIONS PLACEHOLDER]",
     nmcNumber: "[NMC NO. PLACEHOLDER]",
     ...data,

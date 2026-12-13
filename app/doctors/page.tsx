@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function DoctorsPage({ searchParams }: PageProps<"/[lang]/doctors">) {
+export default async function DoctorsPage({ searchParams }: PageProps<"/doctors">) {
   const { locale, t } = await getDictionary();
   return (
     <>

@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function BookPage({ searchParams }: PageProps<"/[lang]/book">) {
+export default async function BookPage({ searchParams }: PageProps<"/book">) {
   const { locale, t } = await getDictionary();
   const b = t.book;
   return (
@@ -111,7 +111,7 @@ async function Booking({
 }: {
   locale: Locale;
   t: Dictionary;
-  searchParams: PageProps<"/[lang]/book">["searchParams"];
+  searchParams: PageProps<"/book">["searchParams"];
 }) {
   const { doctor } = await searchParams;
   const preselected = typeof doctor === "string" ? getPartnerDoctor(doctor)?.slug : undefined;
