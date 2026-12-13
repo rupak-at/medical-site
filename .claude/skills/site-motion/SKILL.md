@@ -83,8 +83,10 @@ Springs, only for things the user drags or presses: `{ type: "spring", bounce: 0
 - No tilt, no 3D, no glow, and no cursor spotlight.
 
 **9. Header.**
-- It hides on scroll down and returns on scroll up, using `translateY`.
-- It gets a solid background with a hairline after about 24px of scroll.
+- It is fixed and always visible (the user's choice).
+- Over the hero it's transparent with white text.
+- After about 24px of scroll it turns to frosted glass (white at about 72% with backdrop blur and a faint hairline), and its height eases from 80px to 68px.
+- It sits under the emergency bar at the top of the page, then pins to the top.
 
 **10. Mobile menu, dialogs and FAQ.**
 - Use `AnimatePresence`. Panels fade and slide 8–12px, and menu items stagger at 0.04.

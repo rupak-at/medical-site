@@ -105,4 +105,11 @@ description: Design brief, rules and decisions for this healthcare demo site (a 
 - 2026-12-13: No booking or forms. Contact goes through WhatsApp.
 - 2026-12-13: Neel and its logo are placeholders.
 - 2026-12-13: Motion should be "vibey": image reveals, parallax and a scroll-driven process story. Calm, never flashy.
-- Pending: visual direction (fonts, colours, image style), chosen by the user from rendered options.
+- 2026-12-13: **Direction B, "Clear sky", chosen.** The reference is `docs/design/previews/b-clear-sky.html`; build the real site to match it.
+  - Type: Schibsted Grotesk for display (600, tight tracking, down to -0.045em on the hero) and Public Sans for body.
+  - Colour: white, navy ink `#0B1630`, accent blue `#2E4BD8`, soft wash `#F2F4FA`, sun `#F2B544` for small highlights, and WhatsApp green `#1F8F55` only on WhatsApp buttons.
+  - Shape: photos with a 22px radius, buttons with a 14px radius.
+  - The home page runs in this order: full-screen Himalaya hero; facts strip; word-by-word statement with two drifting photos; services list that swaps a large photo on hover or focus; navy process story; doctor cards; full-bleed "Where we visit" photo band; FAQ; dark rounded closing CTA with photo; four-column footer.
+- 2026-12-13: The user approved the hero as is ("perfect"). Don't change it without asking.
+- 2026-12-13: **Header exception to "Never":** the header stays fixed while scrolling and turns to frosted glass (white at about 72% with backdrop blur) once the page scrolls. It doesn't hide on scroll down. The user asked for this. Glass is allowed on the header only.
+- Pending: whether doctor cards may use stock portraits marked as sample photos. Until then, use tinted placeholder blocks with a silhouette.

@@ -6,6 +6,21 @@
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
+  // Hover or keyboard focus on a list item swaps the large photo beside it.
+  document.querySelectorAll("[data-swap]").forEach((group) => {
+    const items = [...group.querySelectorAll("[data-swap-item]")];
+    const imgs = [...group.querySelectorAll("[data-swap-img]")];
+    const show = (i) => {
+      items.forEach((it, j) => it.classList.toggle("is-active", j === i));
+      imgs.forEach((im, j) => im.classList.toggle("is-active", j === i));
+    };
+    items.forEach((it, i) => {
+      it.addEventListener("mouseenter", () => show(i));
+      it.addEventListener("focusin", () => show(i));
+    });
+    show(0);
+  });
+
   if (reduce) {
     root.classList.add("reduced");
     return;
@@ -74,8 +89,10 @@
       // Sit under the emergency bar at the top of the page, then pin to the top.
       header.style.top = `${Math.max(0, (topbar ? topbar.offsetHeight : 0) - y)}px`;
       header.classList.toggle("is-solid", y > 24);
-      if (y > lastY + 4 && y > 200) header.classList.add("is-hidden");
-      else if (y < lastY - 4) header.classList.remove("is-hidden");
+      if (header.hasAttribute("data-autohide")) {
+        if (y > lastY + 4 && y > 200) header.classList.add("is-hidden");
+        else if (y < lastY - 4) header.classList.remove("is-hidden");
+      }
     }
     lastY = y;
 
