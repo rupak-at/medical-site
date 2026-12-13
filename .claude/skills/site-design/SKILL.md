@@ -114,3 +114,7 @@ description: Design brief, rules and decisions for this healthcare demo site (a 
 - 2026-12-13: **Header exception to "Never":** the header stays fixed while scrolling and turns to frosted glass (white at about 72% with backdrop blur) once the page scrolls. It doesn't hide on scroll down. The user asked for this. Glass is allowed on the header only.
 - 2026-12-13: The user approved **stock portraits with synthetic Nepali names** on doctor cards for the demo. The doctors section must always carry a visible note: "Sample profiles with stock photos. These are not real doctors."
 - 2026-12-13: Process story on wide screens: step titles as a list, and only the active step's description, shown in a fixed slot under the list, so it fits a 1280×720 screen.
+- 2026-12-13: **Built in Next.js.** The home page follows the preview section by section.
+  - Inner pages open with a large title on white (`components/sections/page-intro.tsx`); only the home page has a photo hero, so only `/` gets the white-text header over a photo (`overlayHeaderPaths` in `lib/navigation.ts`).
+  - Services is one page with anchored sections and a sticky index. Doctors is a grid of six sample profiles, and each profile has a WhatsApp button with the doctor's name in the message.
+  - Content lives in `lib/data/*.ts`, photos in `assets/photos/`, and WhatsApp links come from `lib/whatsapp.ts` (number in `lib/data/contact.ts`, `null` until the client provides one).
