@@ -1,0 +1,108 @@
+---
+name: site-design
+description: Design brief, rules and decisions for this healthcare demo site (a private healthcare company in Nepal with doctors, services and home visits, contacted through WhatsApp). Use before designing, restyling or building any page or component, choosing fonts, colours, images or layout, or adding a UI component library.
+---
+
+# Design for this site
+
+## The brief
+
+- **What:** a demo website for a private healthcare company in Nepal. It has doctors and services such as emergency and urgent care and doctors' home visits. Visitors contact the company through **WhatsApp**.
+- **What it doesn't have:** online booking forms, medicine ordering or payments.
+- **Who judges it:** a business owner deciding whether to pay for this site. Within 5 seconds it must feel **smooth, relaxed, premium and trustworthy**, and "worth the money".
+- **Who uses it:** families in Nepal, often arranging care for parents.
+- **Language:** English only.
+- **Brand:** "Neel" and its logo are placeholders that may change. Every brand value lives in `app/tokens.css`, so swapping takes minutes.
+- **Motion:** follow the `site-motion` skill.
+
+## What premium means here
+
+- **Typography does the heavy lifting.** Use few words, set large, with tight display tracking. One idea per screen.
+- **Space:** generous whitespace. Desktop sections are about 120–160px tall in padding; mobile sections about 72–96px.
+- **Colour:**
+  - Mostly white or a warm off-white and deep ink.
+  - One brand colour, used rarely and on purpose.
+  - The WhatsApp CTA may use its own green, only on that button.
+- **Photography:**
+  - Large photos: full-bleed or in big frames.
+  - One consistent colour grade.
+  - They show care, homes, hands and calm moments, not posed stock smiles.
+  - Photos carry the emotion and the motion (image reveals, parallax).
+- **Layout:**
+  - Editorial and asymmetric, built on a 12-column grid.
+  - No two neighbouring sections share a layout.
+  - Mix full-bleed images, split screens, a single large statement, and lists.
+- **Interface:** restrained. Use hairlines or no borders, a small radius, and shadows only on things that float (header, menu, dialog).
+- **Details:**
+  - Optical alignment.
+  - Tabular figures for times and phone numbers.
+  - Hanging punctuation in big quotes.
+  - Consistent vertical rhythm.
+
+## Never (these made earlier versions look like AI slop)
+
+- The same banner, breadcrumb and card grid on every page
+- Icons in coloured circles, or grids of identical icon cards
+- Wrapping every section in a card, or nesting cards
+- Pills and badges everywhere, or loud "Sample" chips. Placeholders are marked quietly but clearly.
+- Gradient washes, glassmorphism, glows, or emoji used as icons
+- An eyebrow label above every heading, "→" on every link, or "A · B · C" meta strings
+- Default fonts: Inter, Roboto, Poppins, Montserrat, Open Sans
+- From AGENTS.md: invented doctors, credentials, ratings, statistics or testimonials presented as real, and stock faces presented as specific doctors
+
+## System
+
+- **Grid:**
+  - 12 columns, with content up to about 1320px wide.
+  - Gutters of 24px on mobile and 32px on desktop.
+  - Body text at most 68ch wide.
+- **Type:**
+  - At most two families.
+  - Display sizes use `clamp()` up to about 96–120px for the hero.
+  - Display tracking -0.02 to -0.03em.
+  - Body text 17–18px with 1.6 line height.
+  - The exact pair is in "Decisions" below.
+- **Components:**
+  - shadcn/ui on Radix primitives for behaviour: accordion, dialog or sheet, navigation menu, tabs. Restyle them to our tokens and never ship shadcn's default look.
+  - Animated pieces may borrow ideas from Magic UI or Motion Primitives only if they pass the `site-motion` "Never" list. No Aceternity-style effects.
+- **Icons:** lucide at 1.5 stroke, inline with text and functional, never decorative tiles.
+- **Images:**
+  - Always `next/image` with `sizes`.
+  - Licensed (credits in `docs/image-credits.md`).
+  - Meaningful alt text.
+
+## Content model
+
+- **Home:**
+  - A hero with a one-sentence promise, a WhatsApp CTA and "Our services".
+  - Services.
+  - The scroll story "How a home visit works".
+  - A preview of the doctors.
+  - Standards and trust, without fake statistics.
+  - The areas covered.
+  - FAQ.
+  - A closing CTA.
+- **Doctors:** a list and a profile for each. Every doctor has a **"Chat on WhatsApp"** button with a ready-made message, for example "Hello, I'd like to consult Dr X." Placeholder doctors are clearly marked.
+- **Services:** one page per service, or one page with anchored sections. Every service ends in a WhatsApp CTA.
+- **WhatsApp links:**
+  - Format: `https://wa.me/<number in international format, no + or spaces>?text=<URL-encoded message>`.
+  - Build them in one helper and keep the number in `lib/data/contact.ts`.
+  - Until the client provides a real number, use an obvious placeholder. Never use a random real-looking number.
+- **Emergency notice (AGENTS.md):** "In a life-threatening emergency, call 102 for an ambulance". It stays visible even if the company offers urgent care.
+- **Disclaimers:** health information is general and doesn't replace a consultation.
+
+## Process
+
+1. Before building a page or section, sketch two layouts in ASCII and choose the one that isn't the default you'd produce for any similar site.
+2. Build it, then take Playwright screenshots on desktop (1440) and mobile (390).
+3. Critique the screenshots against "Never" and fix what fails before showing the user.
+4. Show the user the home page before building the rest.
+5. Record every lasting choice under "Decisions", so later sessions follow it.
+
+## Decisions
+
+- 2026-12-13: English only.
+- 2026-12-13: No booking or forms. Contact goes through WhatsApp.
+- 2026-12-13: Neel and its logo are placeholders.
+- 2026-12-13: Motion should be "vibey": image reveals, parallax and a scroll-driven process story. Calm, never flashy.
+- Pending: visual direction (fonts, colours, image style), chosen by the user from rendered options.
